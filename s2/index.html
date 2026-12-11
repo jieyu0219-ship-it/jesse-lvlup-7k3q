@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1226">
+<meta name="robots" content="noindex, nofollow">
+<title>Jesse 报告升级闯关 · Report Level-Up (S2 2026)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0f1226;--card:#1a1e3d;--card2:#20254a;--line:#3a4080;--y:#ffcc33;--b:#3ec5ff;--g:#2ee59d;--o:#ff9d3d;--p:#ff7ab6;--r:#ff5c7a;--v:#7c5cff;--t:#eef0ff;--m:#a9afd9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Noto Sans SC",Roboto,sans-serif;font-size:16px;line-height:1.5}
+body{padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom))}
+#app{max-width:520px;margin:0 auto;padding:12px 14px}
+.top{display:flex;gap:6px;align-items:center;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;flex-wrap:wrap}
+.pill{background:var(--card2);border-radius:999px;padding:6px 11px;font-weight:700;font-size:14px;white-space:nowrap;border:none;color:var(--t)}
+button.pill{cursor:pointer}button.pill.on{background:var(--v)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#ff7ab6,#7c5cff 55%,#3ec5ff);border:none}
+.hero h1{margin:0;font-size:22px}
+h2{font-size:19px;margin:4px 0 8px}
+h3{font-size:16px;margin:12px 0 6px;color:var(--y)}
+.sub{color:var(--m);font-size:13px}
+.hero .sub{color:#fff;opacity:.92}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:13px;font-size:17px;font-weight:800;background:var(--y);color:#1b1b1b;box-shadow:0 5px 0 #b38a00;margin:10px 0;cursor:pointer;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b38a00}
+.btn.sec{background:var(--card2);color:var(--t);box-shadow:0 4px 0 #0a0c1c}
+.btn.red{background:var(--r);color:#fff;box-shadow:0 5px 0 #8f2236}
+.btn.small{display:inline-block;width:auto;padding:7px 12px;font-size:14px;margin:4px 4px 4px 0}
+.btn[disabled]{opacity:.4}
+.row{display:flex;gap:8px;align-items:center}
+.mission{display:flex;gap:12px;align-items:center;padding:11px 12px;background:var(--card2);border-radius:14px;margin:8px 0;cursor:pointer;border:2px solid transparent}
+.mission.done{border-color:var(--g);background:#11493a}
+.mission .ic{font-size:26px}
+.mission .xp{margin-left:auto;font-weight:800;color:var(--y);font-size:14px;white-space:nowrap}
+.mission .tt{font-weight:700}
+.chk{width:26px;height:26px;border-radius:8px;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;flex:none}
+.done .chk{background:var(--g);border-color:var(--g);color:#06331f}
+.bar{height:10px;background:#0c0f22;border-radius:99px;overflow:hidden;margin:6px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--b));border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{background:var(--card2);border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;opacity:.35}
+.badge.on{opacity:1;border:1px solid var(--y)}
+.badge b{display:block;font-size:26px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#11142b;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;max-width:96px;background:none;border:none;color:var(--m);padding:8px 0 9px;font-size:11px;cursor:pointer;font-family:inherit;line-height:1.25}
+nav button b{display:block;font-size:21px}
+nav button.on{color:var(--y)}
+.seg{display:inline;cursor:pointer;border-bottom:1px dotted rgba(62,197,255,.75);color:#d6f1ff}
+.seg em{display:none;font-style:normal;color:var(--y);font-size:14px}
+.seg.open em{display:block;margin:2px 0 6px}
+.seg.open{border-bottom-color:transparent}
+.q{font-size:17px;font-weight:700;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--t);border:2px solid var(--line);border-radius:14px;padding:11px 12px;margin:8px 0;font-size:15px;cursor:pointer;font-family:inherit}
+.opt.ok{border-color:var(--g);background:#11493a}
+.opt.bad{border-color:var(--r);background:#4d1a2a}
+.opt .zh{display:block;color:var(--m);font-size:13px}
+input,textarea,select{width:100%;background:#0c0f22;color:var(--t);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-family:inherit}
+textarea{min-height:76px}
+details{background:var(--card2);border-radius:14px;padding:10px 12px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #2a2f5c;padding:6px 4px;text-align:left;vertical-align:top}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--y);color:#1b1b1b;font-weight:800;padding:10px 18px;border-radius:99px;z-index:60;display:none;max-width:92vw;text-align:center}
+.tag{display:inline-block;background:var(--v);border-radius:99px;padding:1px 9px;font-size:12px;margin:2px 3px 2px 0}
+.tag.g{background:#11493a}.tag.o{background:#6b3a0e}
+.rec{background:#2a1838;border:2px solid var(--p)}
+.recdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--r);margin-right:6px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.big{font-size:34px;font-weight:900;text-align:center}
+.chunks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chunks button{border:2px solid var(--line);background:var(--card2);color:var(--t);border-radius:12px;padding:8px 10px;font-size:15px;cursor:pointer;font-family:inherit}
+.chunks button.V{border-color:var(--y);background:#4a3d0a}.chunks button.T{border-color:var(--b);background:#0d3a52}.chunks button.C{border-color:var(--p);background:#4d1a3a}
+.chunks button.wrong{outline:3px solid var(--r)}.chunks button.right{outline:3px solid var(--g)}
+.stepbox{display:flex;flex-direction:column;gap:8px}
+.stepbox button{background:var(--card2);color:var(--t);border:2px solid var(--line);border-radius:12px;padding:9px 11px;font-size:15px;cursor:pointer;text-align:left;font-family:inherit}
+.stepbox button.used{opacity:.3}
+.days{display:flex;justify-content:space-between;margin-top:8px}
+.days span{width:36px;height:36px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:13px}
+.days span.d{background:var(--g);color:#06331f;font-weight:800}
+.days span.t{outline:2px solid var(--y)}
+.map{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--card2);border-radius:14px;margin:8px 0}
+.map .ic{font-size:24px;flex:none}
+.up{color:var(--g);font-weight:800}.down{color:var(--r);font-weight:800}
+.counter{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0}
+.counter button{width:56px;height:56px;border-radius:50%;border:none;font-size:28px;font-weight:900;cursor:pointer}
+.counter .plus{background:var(--g);color:#06331f}.counter .minus{background:var(--card2);color:var(--t)}
+a{color:var(--b)}
+label.ck{display:flex;gap:8px;align-items:center;padding:6px 0}
+label.ck input{width:22px;height:22px;flex:none}
+audio{width:100%;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div id="app"><noscript>请开启 JavaScript / Please enable JavaScript.</noscript></div>
+<nav id="nav"></nav>
+<script>
+'use strict';
+// ================= state =================
+const KEY='jesse-s2-boost-v1';
+const DEF_REWARDS=[
+ {n:'选周末晚餐 Choose a weekend dinner',c:150},
+ {n:'多 1 小时游戏 +1 hour game time',c:300},
+ {n:'一本书或桌游 A book or board game',c:600},
+ {n:'一次家庭出游（你来选）A family outing you choose',c:1000}];
+const def={xp:0,days:{},speak:{},recDay:{},recs:0,revMin:{},notes:0,quiz:{},rehearse:[],examples:[],split:0,order:{},badges:{},rewards:null,showZh:false,roles:0,reviews:[]};
+let S;try{S=Object.assign({},def,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},def)}
+if(!Array.isArray(S.rewards))S.rewards=DEF_REWARDS.map(r=>Object.assign({},r));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>fmt(new Date());
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2000)}
+function addXP(n,why){if(!n)return;S.xp+=n;save();toast('+'+n+' XP '+(why||''));checkBadges()}
+const level=()=>Math.floor(S.xp/100)+1;
+const LV_NAMES=['新手 Rookie','发言者 Speaker','复习达人 Reviser','拆题侦探 Question Decoder','实验家 Scientist','舞台明星 Stage Star','九年级预备 Year 9 Ready','A 级挑战者 A-Chaser'];
+const lvName=()=>LV_NAMES[Math.min(level()-1,LV_NAMES.length-1)];
+function dayRec(d){return S.days[d]||(S.days[d]={})}
+function dayDone(d){const r=S.days[d];return !!r&&Object.keys(r).some(k=>r[k])}
+function streak(){let n=0;const d=new Date();if(!dayDone(fmt(d)))d.setDate(d.getDate()-1);for(let i=0;i<400;i++){const k=fmt(d);if(dayDone(k))n++;else if(d.getDay()!==5)break;d.setDate(d.getDate()-1)}return n}
+function markDone(k,xp,why){const r=dayRec(today());if(r[k])return false;r[k]=true;save();addXP(xp,why||'✓ 今日任务 Daily quest');return true}
+// tap-for-Chinese segment
+function Z(en,zh){return `<span class="seg${S.showZh?' open':''}" onclick="this.classList.toggle('open')">${en}<em>${zh}</em></span>`}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function last7(){const o=[],d=new Date();d.setDate(d.getDate()-6);for(let i=0;i<7;i++){o.push({n:'日一二三四五六'[d.getDay()],k:fmt(d),d:dayDone(fmt(d)),t:i===6});d.setDate(d.getDate()+1)}return o}
+function sumLast7(obj){return last7().reduce((s,x)=>s+(obj[x.k]||0),0)}
+
+// ================= report data (Semester 2, 8 Dec 2026) =================
+const GRADES=[
+ ['数学 Mathematics','A','A','九年级核心 Y9 core'],
+ ['英语 English','B','B','九年级核心 Y9 core'],
+ ['科学 Science','B','B','九年级核心 Y9 core'],
+ ['历史 History','—','B','九年级核心 Y9 core（第一学期是地理 S1 was Geography: B）'],
+ ['体育健康 PDHPE','B','B','九年级核心 Y9 core'],
+ ['视觉艺术 Visual Art','—','B','九年级选修 Y9 elective'],
+ ['科技 Technology','B','A','→ 九年级选修食品专题 Y9 elective Food in Focus'],
+ ['戏剧 Drama','A','B','开口和表达能力 speaking & performing skills'],
+ ['文化课 Cultural Studies','B','B','口头报告 oral 10/10'],
+ ['中文 Chinese','B','B','九年级没选 Not taken in Year 9']];
+const MAP=[
+ {ic:'🙋',t:'课上多开口 Speak up in class',who:'Ms Kirkpatrick（年级主任 Patron）、文化课 Cultural Studies、英语 English、中文 Chinese',
+  en:'"increasing his verbal participation in class"',zh:'「增加在课堂上的口头参与」',go:['speak'],gl:'🎤 开口 Speak'},
+ {ic:'📅',t:'在家坚持复习 Revise regularly at home',who:'Ms Kirkpatrick、科学 Science',
+  en:'"maintaining a consistent revision programme at home … write summary notes by hand"',zh:'「在家坚持有规律的复习计划……手写总结笔记」',go:['home'],gl:'⏱️ 复习计时 Revision timer'},
+ {ic:'🌏',t:'写作用生活例子 Use everyday examples',who:'Ms Kirkpatrick、体育健康 PDHPE',
+  en:'"using examples from everyday life and explaining how they connect to what he has learnt in class"',zh:'「用日常生活中的例子，并解释它们和课堂所学的联系」',go:['drills','life'],gl:'🌏 生活例子 Real-life Link'},
+ {ic:'🔍',t:'拆题 + PETAL 写全 Decode every part of the question',who:'英语 English（Ms Zeman）',
+  en:'"carefully identifying each component of the question and ensuring that his PETAL paragraphs address all aspects"',zh:'「仔细找出题目的每个部分，确保 PETAL 段落回应所有方面」',go:['drills','split'],gl:'✂️ 拆题 Question Splitter'},
+ {ic:'🎯',t:'讲清手法的效果 Explain how techniques create meaning',who:'英语 English',
+  en:'"explaining how specific authorial choices construct meaning rather than simply identifying examples"',zh:'「解释作者的具体选择如何构建意义，而不只是找出例子」',go:['drills','tech'],gl:'🎯 手法→效果 Technique → Effect'},
+ {ic:'🧪',t:'科学：化学变化 + 植物 + 长答题 Science gaps',who:'科学 Science（Ms Virgona）· 化学变化测验 Chemical Change test 65% · 年终考试 Yearly exam 70%',
+  en:'"revise plant systems and the different types of adaptations … the organisation and detail of extended responses"',zh:'「复习植物系统和不同类型的适应……长答题的条理和细节」',go:['sci'],gl:'🧪 科学 Science'},
+ {ic:'🎭',t:'戏剧：排练、声音、动作 Drama rehearsal',who:'戏剧 Drama（Mr Murdica）· A → B',
+  en:'"rehearse more consistently and build confidence in using voice and movement … role sustainment"',zh:'「更持续地排练，建立使用声音和动作的自信……保持角色」',go:['drama'],gl:'🎭 戏剧 Drama'},
+ {ic:'🏛️',t:'历史词汇 History vocabulary',who:'历史 History（Ms Williams）· 年终考试 84%，全班第 5 · Yearly exam 84%, 5th in class',
+  en:'"read and view relevant material in English, building his historical vocabulary"',zh:'「多读、多看相关的英文材料，积累历史词汇」',go:['drills','hist'],gl:'🏛️ 历史词汇 History Words'},
+ {ic:'🎨',t:'艺术术语（九年级选修）Art terminology (Y9 elective)',who:'视觉艺术 Visual Art（Ms Button）',
+  en:'"write theoretically about artists and their artworks using more deliberate art terminology"',zh:'「用更准确的艺术术语来写艺术家和作品的理论分析」',go:['drills','art'],gl:'🎨 艺术术语 Art Words'},
+ {ic:'🔢',t:'数学：互斥事件 Maths: mutually exclusive events',who:'数学 Maths（Mr Ta）· A',
+  en:'"strengthen his understanding of mutually exclusive events"',zh:'「加强对互斥事件的理解」',go:['drills','maths'],gl:'🔢 互斥事件 Mutually Exclusive'}];
+
+// ================= daily missions =================
+const ROT={
+ 0:{k:'week',ic:'🏆',t:'周总结 Weekly review',d:'看这周的数据，选下周只改进一件事 · Pick 1 thing to improve',xp:10,go:['rewards']},
+ 1:{k:'sci',ic:'🧪',t:'科学闯关 Science quiz',d:'化学变化或植物，一轮 5 题 · 5 questions',xp:10,go:['sci']},
+ 2:{k:'tech',ic:'🎯',t:'手法→效果 Technique → Effect',d:'找出「讲清效果」的那句 · Spot the sentence that explains',xp:10,go:['drills','tech']},
+ 3:{k:'drama',ic:'🎭',t:'戏剧排练 5 分钟 Rehearse 5 min',d:'同一句台词说 3 种 · Same line, 3 ways',xp:10,go:['drama']},
+ 4:{k:'split',ic:'✂️',t:'拆题 Question Splitter',d:'把题目拆成动词 / 话题 / 要求 · Verb / Topic / Conditions',xp:10,go:['drills','split']},
+ 5:{k:'rest',ic:'🎮',t:'休息日 Rest day',d:'今天不用做，打卡不会断 · Streak is safe today',xp:0,go:null},
+ 6:{k:'life',ic:'🌏',t:'生活例子 Real-life Link',d:'把一个课堂知识连到生活 · Link 1 idea to real life',xp:10,go:['drills','life']}};
+function missions(){const wd=new Date().getDay();const L=[
+ {k:'speak',ic:'🙋',t:'开口一次 Speak up once',d:'录一段 30 秒，或课上 / 饭桌上发言一次 · Record 30 s or speak up once',xp:10,go:['speak']},
+ {k:'rev',ic:'⏱️',t:'复习 20 分钟 + 手写笔记 Revise 20 min',d:'用最上面的计时器 · Use the timer at the top',xp:10,go:['home']}];
+ L.push(ROT[wd]);if(wd===0)L.push({k:'maths',ic:'🔢',t:'互斥事件 5 题 Mutually exclusive ×5',d:'和爸爸一起也可以 · Can do it with Dad',xp:10,go:['drills','maths']});return L}
+
+// ================= quiz banks =================
+// [question EN, question ZH, [[optEN,optZH],...], correctIndex, explanation EN, explanation ZH]
+const QB={
+chem:{name:'⚗️ 化学变化 Chemical Change',qs:[
+ ['Which one is a chemical change?','哪一个是化学变化？',[['Ice melting','冰融化'],['Toast burning','面包烤焦'],['Salt dissolving in water','盐溶于水'],['Cutting paper','剪纸']],1,'Burning makes new substances (carbon, gases). Melting, dissolving and cutting are physical changes.','烤焦产生了新物质（碳、气体）。融化、溶解、剪开都是物理变化。'],
+ ['Which is a sign that a chemical change may have happened?','哪个迹象说明可能发生了化学变化？',[['A change of shape','形状改变'],['Gas bubbles are produced','产生气泡'],['It becomes smaller','变小了'],['It is poured into a new cup','倒进别的杯子']],1,'Signs: gas produced, colour change, a precipitate forms, temperature changes, light or sound.','迹象：产生气体、颜色变化、生成沉淀、温度变化、发光或发声。'],
+ ['In a chemical reaction, the substances you start with are called…','化学反应中，开始时的物质叫……',[['Products','生成物'],['Reactants','反应物'],['Solutions','溶液'],['Elements only','只能是元素']],1,'Reactants → products. The arrow means "react to form".','反应物 → 生成物。箭头的意思是「反应生成」。'],
+ ['What happens to atoms during a chemical reaction?','化学反应时原子会怎样？',[['They are destroyed','被消灭'],['New atoms are created','产生新的原子'],['They are rearranged into new substances','重新组合成新物质'],['They turn into energy','变成能量']],2,'Atoms are rearranged, not created or destroyed. That is why mass is conserved.','原子只是重新组合，不会产生也不会消失，所以质量守恒。'],
+ ['A reaction that RELEASES heat energy is…','放出热量的反应叫……',[['Endothermic','吸热反应'],['Exothermic','放热反应'],['Physical','物理变化'],['Neutral','中性']],1,'Exo = out (heat goes out, it feels hot). Endo = in (it feels cold).','Exo＝出（热量出来，摸起来热）；Endo＝进（摸起来冷）。'],
+ ['Complete: fuel + oxygen → carbon dioxide + ____ (combustion)','补全燃烧：燃料 + 氧气 → 二氧化碳 + ____',[['water','水'],['iron oxide','氧化铁'],['salt','盐'],['hydrogen','氢气']],0,'Combustion of a fuel like methane or wood makes carbon dioxide and water, and releases heat and light.','燃料（如甲烷、木头）燃烧生成二氧化碳和水，并放出热和光。'],
+ ['Rusting needs iron plus…','铁生锈需要铁加上……',[['Only heat','只要加热'],['Oxygen and water','氧气和水'],['Sunlight only','只要阳光'],['Carbon dioxide only','只要二氧化碳']],1,'Iron + oxygen + water → iron oxide (rust). Salt water makes it faster. This is corrosion.','铁 + 氧气 + 水 → 氧化铁（铁锈）。盐水会加快。这叫腐蚀 corrosion。'],
+ ['Acid + base → salt + water. This is called…','酸 + 碱 → 盐 + 水，叫……',[['Combustion','燃烧'],['Neutralisation','中和反应'],['Precipitation','沉淀反应'],['Evaporation','蒸发']],1,'Neutralisation, e.g. an antacid tablet neutralising stomach acid.','中和反应，例如胃药中和胃酸。'],
+ ['Two clear solutions are mixed and a cloudy solid appears. The solid is a…','两种透明溶液混合后出现浑浊的固体，这个固体叫……',[['Precipitate','沉淀'],['Solvent','溶剂'],['Reactant','反应物'],['Gas','气体']],0,'A precipitate is a solid formed from two solutions. It is evidence of a new substance.','沉淀是两种溶液反应生成的固体，说明产生了新物质。'],
+ ['Acid + metal → salt + ____','酸 + 金属 → 盐 + ____',[['oxygen','氧气'],['hydrogen gas','氢气'],['water','水'],['carbon dioxide','二氧化碳']],1,'Hydrogen gas is made. Test: a lit splint gives a "pop".','产生氢气。检验：点燃的木条会发出「噗」的一声。'],
+ ['10 g of reactants react in a sealed container. The products have a mass of…','10 克反应物在密封容器中反应，生成物质量是……',[['Less than 10 g','少于 10 克'],['10 g','10 克'],['More than 10 g','多于 10 克'],['0 g','0 克']],1,'Law of conservation of mass: in a closed system, total mass stays the same.','质量守恒定律：在封闭系统里，总质量不变。'],
+ ['Which is a PHYSICAL change?','哪个是物理变化？',[['Baking a cake','烤蛋糕'],['A firework exploding','烟花爆炸'],['Water boiling into steam','水沸腾变成水蒸气'],['Milk going sour','牛奶变酸']],2,'Boiling only changes state; it is still water (H₂O). No new substance.','沸腾只是状态改变，仍然是水 H₂O，没有新物质。']]},
+plant:{name:'🌿 植物与适应 Plants & Adaptations',qs:[
+ ['Which part of a plant absorbs water and minerals?','植物哪个部分吸收水和矿物质？',[['Leaves','叶'],['Roots','根'],['Flowers','花'],['Stem only','只有茎']],1,'Root hair cells give a big surface area for absorbing water and minerals.','根毛细胞表面积大，便于吸收水和矿物质。'],
+ ['Xylem carries…','木质部运输……',[['Sugar down from leaves','叶子里的糖往下'],['Water up from roots','根部的水往上'],['Oxygen into roots','氧气进根'],['Seeds','种子']],1,'Xylem: water and minerals UP. Phloem: sugars (food) to all parts.','木质部：水和矿物质向上；韧皮部：糖（食物）运到各处。'],
+ ['Phloem carries…','韧皮部运输……',[['Sugars made in the leaves','叶子制造的糖'],['Only water','只有水'],['Soil','泥土'],['Light','光']],0,'Phloem transports sugars from leaves to where they are used or stored.','韧皮部把叶子里的糖运到需要或储存的地方。'],
+ ['Photosynthesis: carbon dioxide + water → (light) → glucose + ____','光合作用：二氧化碳 + 水 →（光）→ 葡萄糖 + ____',[['oxygen','氧气'],['nitrogen','氮气'],['salt','盐'],['carbon','碳']],0,'It happens in chloroplasts, mainly in leaves.','发生在叶绿体里，主要在叶子。'],
+ ['Tiny holes on leaves that let gases in and out are called…','叶子上让气体进出的小孔叫……',[['Stomata','气孔'],['Roots','根'],['Petals','花瓣'],['Xylem','木质部']],0,'Stomata (opened and closed by guard cells) allow gas exchange and water loss (transpiration).','气孔（由保卫细胞开关）负责气体交换和水分蒸发（蒸腾作用）。'],
+ ['A cactus has spines instead of wide leaves. This is a ____ adaptation.','仙人掌长刺而不是宽叶子，这是____适应。',[['Structural','结构'],['Behavioural','行为'],['Physiological','生理'],['Seasonal','季节']],0,'Structural = a body feature you can see. Spines lose less water and protect from animals.','结构适应＝看得见的身体特征。刺减少水分流失、防止被吃。'],
+ ['A frog burrows underground in dry weather. This is a ____ adaptation.','青蛙在干旱时钻到地下，这是____适应。',[['Structural','结构'],['Behavioural','行为'],['Physiological','生理'],['Chemical change','化学变化']],1,'Behavioural = something the living thing DOES.','行为适应＝生物「做」的事情。'],
+ ['A snake produces venom. This is a ____ adaptation.','蛇能产生毒液，这是____适应。',[['Structural','结构'],['Behavioural','行为'],['Physiological','生理'],['Physical change','物理变化']],2,'Physiological = an internal body process or chemical the body makes.','生理适应＝身体内部的过程或身体制造的物质。'],
+ ['Eucalyptus leaves hang down vertically. How does this help in hot, sunny Australia?','桉树叶垂直往下挂，在炎热的澳洲有什么好处？',[['They catch more rain','接更多雨'],['Less direct sun hits them, so they lose less water','直射阳光少，水分流失少'],['They grow faster at night','晚上长得快'],['They attract koalas','吸引考拉']],1,'This structural adaptation reduces heat and water loss at midday.','这是结构适应，减少中午的受热和失水。'],
+ ['Which is the BEST extended answer for "Explain how a cactus is adapted to the desert"?','「解释仙人掌如何适应沙漠」哪个长答题最好？',[['A cactus has spines.','仙人掌有刺。'],['A cactus lives in the desert and is green.','仙人掌住在沙漠，是绿色的。'],['A cactus has spines instead of leaves (structural), which reduces surface area, so it loses less water by transpiration in the hot, dry desert.','仙人掌用刺代替叶子（结构适应），减少表面积，所以在炎热干燥的沙漠中蒸腾失水更少。'],['Deserts are hot.','沙漠很热。']],2,'Feature → type → HOW it helps (because / so) → link to the environment. That is "organisation and detail".','特征 → 类型 → 怎么帮助（because / so）→ 联系环境。这就是老师说的「条理和细节」。']]},
+maths:{name:'🔢 互斥事件 Mutually Exclusive',qs:[
+ ['Mutually exclusive events are events that…','互斥事件是指……',[['Always happen together','总是一起发生'],['Cannot happen at the same time','不能同时发生'],['Have the same probability','概率一样'],['Happen one after another','一个接一个发生']],1,'If one happens, the other cannot happen in the same trial.','一次试验中，一个发生，另一个就不可能发生。'],
+ ['Roll a die. Are "rolling a 2" and "rolling an odd number" mutually exclusive?','掷骰子：「掷出 2」和「掷出奇数」互斥吗？',[['Yes','是'],['No','不是']],0,'2 is not odd, so they can never happen together.','2 不是奇数，所以永远不会同时发生。'],
+ ['Roll a die. Are "even number" and "greater than 3" mutually exclusive?','掷骰子：「偶数」和「大于 3」互斥吗？',[['Yes','是'],['No','不是']],1,'4 and 6 are both even AND greater than 3, so they overlap.','4 和 6 既是偶数又大于 3，有重叠，所以不互斥。'],
+ ['P(rolling a 2 or a 5) on a fair die = ?','公平骰子掷出 2 或 5 的概率是？',[['1/6','1/6'],['2/6 = 1/3','2/6 = 1/3'],['1/36','1/36'],['5/6','5/6']],1,'Mutually exclusive, so add: P(A or B) = P(A) + P(B) = 1/6 + 1/6.','互斥，所以相加：P(A 或 B) = P(A) + P(B) = 1/6 + 1/6。'],
+ ['A bag has 3 red, 5 blue and 2 green balls. P(red or blue) = ?','袋子里 3 红、5 蓝、2 绿。P(红或蓝) = ?',[['3/10','3/10'],['8/10 = 4/5','8/10 = 4/5'],['15/10','15/10'],['5/10','5/10']],1,'Red and blue cannot both happen in one draw: 3/10 + 5/10 = 8/10.','一次只能摸一个，红和蓝互斥：3/10 + 5/10 = 8/10。'],
+ ['From a deck of cards: are "a heart" and "a king" mutually exclusive?','一副牌：「红心」和「K」互斥吗？',[['Yes','是'],['No','不是']],1,'The king of hearts is both, so they overlap. You must not just add 13/52 + 4/52.','红心 K 两个都是，所以有重叠，不能直接把 13/52 + 4/52 相加。'],
+ ['In a Venn diagram, two mutually exclusive events look like…','在韦恩图里，两个互斥事件的样子是……',[['Two circles that overlap','两个重叠的圆'],['Two circles that do not overlap','两个不重叠的圆'],['One circle inside the other','一个圆在另一个里面'],['One circle only','只有一个圆']],1,'No overlap = nothing is in both = mutually exclusive.','没有重叠＝没有东西同时属于两个＝互斥。']]},
+hist:{name:'🏛️ 历史词汇 History Words',qs:[
+ ['What is a "primary source"?','什么是 primary source？',[['A source made at the time being studied','所研究时期当时留下的资料'],['A textbook written today','今天写的教科书'],['The most important source','最重要的资料'],['A website','一个网站']],0,'e.g. a letter, diary, photo or object from that time.','例如那个时代的信件、日记、照片或物品。'],
+ ['What is a "secondary source"?','什么是 secondary source？',[['A source made later, about the past','后来写的、关于过去的资料'],['A second copy','第二份复印件'],['A less useful source','不太有用的资料'],['A source from the same day','同一天的资料']],0,'e.g. a historian\'s book or a documentary made later.','例如历史学家写的书、后来拍的纪录片。'],
+ ['"Bias" means…','Bias 的意思是……',[['A one-sided view that favours one side','偏向某一方的片面观点'],['A true fact','真实的事实'],['A date','日期'],['A long essay','一篇长文章']],0,'Ask: Who made it? Why? What might they want me to believe?','问：谁做的？为什么做？他想让我相信什么？'],
+ ['"Reliability" of a source asks…','资料的 reliability（可靠性）问的是……',[['Can we trust it?','能不能相信它？'],['Is it long?','长不长？'],['Is it old?','旧不旧？'],['Is it in colour?','是不是彩色？']],0,'Reliable ≠ useful. A biased source can still be useful to show a perspective.','可靠 ≠ 有用。有偏见的资料也可以用来说明某种观点。'],
+ ['"Perspective" means…','Perspective 的意思是……',[['A point of view of a person or group','某个人或群体的观点'],['A map','地图'],['A timeline','时间线'],['A battle','一场战役']],0,'e.g. the perspective of Aztec people vs Spanish soldiers.','例如阿兹特克人和西班牙士兵的不同视角。'],
+ ['"Significance" asks…','Significance 问的是……',[['Why an event or person was important','某个事件或人物为什么重要'],['How big a building is','建筑有多大'],['What colour a flag is','旗子什么颜色'],['Who won a game','谁赢了比赛']],0,'Think: impact at the time + long-term effects + who it affected.','想：当时的影响 + 长远影响 + 影响了谁。'],
+ ['"Cause and consequence" means…','Cause and consequence 指……',[['Why something happened and what happened as a result','为什么发生以及导致了什么结果'],['Two kings','两个国王'],['A peace treaty','和平条约'],['Old and new maps','新旧地图']],0,'Use: because…, led to…, as a result…','用：because…, led to…, as a result…'],
+ ['"Continuity and change" means…','Continuity and change 指……',[['What stayed the same and what changed over time','随着时间什么不变、什么改变'],['Coins','硬币'],['A list of dates only','只是日期列表'],['Travelling','旅行']],0,'e.g. what changed and what stayed the same from medieval to Renaissance times.','例如从中世纪到文艺复兴，什么变了、什么没变。'],
+ ['"Chronology" means…','Chronology 的意思是……',[['Putting events in time order','按时间顺序排列事件'],['Drawing castles','画城堡'],['Studying rocks','研究岩石'],['Making laws','制定法律']],0,'A timeline is a chronology tool.','时间线就是排时间顺序的工具。'],
+ ['"Contestability" means…','Contestability 的意思是……',[['Historians can disagree about the past','历史学家对过去会有不同看法'],['A sports contest','体育比赛'],['A test','考试'],['A king\'s rule','国王的统治']],0,'Different evidence and perspectives lead to different interpretations.','证据和角度不同，解读就不同。']]},
+art:{name:'🎨 艺术术语 Art Words',qs:[
+ ['"Tone" in art means…','美术里的 tone 指……',[['How light or dark something is','明暗程度'],['The sound of music','音乐的声音'],['The size of a canvas','画布大小'],['The artist\'s name','艺术家名字']],0,'You showed strong tonal skills in charcoal: now NAME it when you write.','你炭笔画的明暗很好——写作时要说出这个词。'],
+ ['"Composition" means…','Composition 指……',[['How elements are arranged in the artwork','作品里各元素的排列安排'],['Writing music only','只是作曲'],['The price','价格'],['The frame','画框']],0,'e.g. "The composition leads the eye to the centre."','例如「构图把视线引向中心」。'],
+ ['"Focal point" means…','Focal point 指……',[['The part the eye goes to first','视线最先看到的地方'],['A pencil tip','铅笔尖'],['The back of the canvas','画布背面'],['A museum','博物馆']],0,'Artists use contrast, colour or lines to create a focal point.','艺术家用对比、颜色或线条制造视觉焦点。'],
+ ['"Texture" means…','Texture 指……',[['How a surface feels or looks like it feels','表面的触感（或看起来的触感）'],['The title','标题'],['The date','日期'],['A frame colour','画框颜色']],0,'e.g. the rough surface of your clay shell bowl.','例如你陶土贝壳碗的粗糙表面。'],
+ ['"Perspective" in art means…','美术里的 perspective 指……',[['Showing depth and distance on a flat surface','在平面上表现深度和远近'],['An opinion only','只是观点'],['A colour','一种颜色'],['A sculpture tool','雕塑工具']],0,'e.g. vanishing point, objects getting smaller further away.','例如消失点、越远越小。'],
+ ['"Medium" means…','Medium 指……',[['The material used to make the artwork','创作用的材料'],['Medium size','中号'],['A gallery','画廊'],['The audience','观众']],0,'e.g. charcoal, clay, acrylic paint, mixed media.','例如炭笔、陶土、丙烯颜料、综合材料。'],
+ ['"Contrast" means…','Contrast 指……',[['Strong differences, e.g. light vs dark','强烈的差别，比如明与暗'],['Things that look the same','看起来一样的东西'],['A contract','合同'],['A frame','画框']],0,'Contrast creates drama and draws attention.','对比制造张力、吸引注意。'],
+ ['"Symbolism" means…','Symbolism 指……',[['Using an object or colour to stand for an idea','用物体或颜色代表一个想法'],['Signing your name','签名'],['Drawing straight lines','画直线'],['Cleaning brushes','洗画笔']],0,'e.g. a wilting flower to symbolise loss.','例如枯萎的花象征失去。']]},
+drama:{name:'🎭 戏剧元素 Elements of Drama',qs:[
+ ['"Tension" in drama is…','戏剧里的 tension 是……',[['The build-up of suspense or conflict that keeps the audience interested','悬念或冲突的累积，让观众想看下去'],['Being nervous on stage','上台紧张'],['A costume','服装'],['The lights only','只是灯光']],0,'Tension of the task, relationships, surprise or mystery.','任务、关系、意外或悬疑带来的张力。'],
+ ['"Focus" in drama means…','戏剧里的 focus 指……',[['Where the audience\'s attention is directed','观众的注意力被引向哪里'],['Remembering lines','记台词'],['Camera zoom','镜头放大'],['The script cover','剧本封面']],0,'Freeze others, use levels or light to direct focus.','让其他人定格、用高低位置或灯光来引导焦点。'],
+ ['"Role sustainment" means…','Role sustainment 指……',[['Staying in character the whole time, even when not speaking','一直保持角色状态，不说话时也是'],['Changing roles often','经常换角色'],['Laughing on stage','台上笑场'],['Reading the script','读剧本']],0,'Your teacher asked for this: no breaking character, no giggling.','老师点名要练这个：不出戏，不笑场。'],
+ ['"Mood" is…','Mood 是……',[['The feeling or atmosphere the audience experiences','观众感受到的氛围'],['The actor\'s real feeling','演员本人的心情'],['The stage size','舞台大小'],['The ticket price','票价']],0,'Created by voice, movement, lighting, sound, pace.','由声音、动作、灯光、音效、节奏共同营造。'],
+ ['"Projection" means…','Projection 指……',[['Using your voice so the back row can hear clearly','让最后一排也听得清的发声'],['Shouting angrily','生气大喊'],['A movie projector','投影仪'],['Whispering','小声说话']],0,'Breathe from the belly, face the audience, open your mouth.','用腹部呼吸、面向观众、张开嘴。'],
+ ['"Levels" in movement means…','动作里的 levels 指……',[['Using high, middle and low positions','利用高、中、低不同位置'],['Game levels','游戏关卡'],['Grades','成绩等级'],['Volume','音量']],0,'A high level can show power; low can show weakness or fear.','高位置可以表现权力，低位置可以表现软弱或害怕。'],
+ ['"Symbol" in drama is…','戏剧里的 symbol 是……',[['An object, action or sound that represents a bigger idea','代表更大意义的物品、动作或声音'],['A cymbal drum','镲片'],['A stage door','舞台门'],['The director','导演']],0,'e.g. a letter that keeps being passed around = a secret.','例如一封被传来传去的信＝秘密。'],
+ ['"Contrast" in drama is…','戏剧里的 contrast 是……',[['Putting opposites side by side (loud/quiet, fast/still)','把相反的放在一起（响/静、快/定）'],['Arguing with actors','和演员吵架'],['Costume colours only','只是服装颜色'],['An interval','中场休息']],0,'Contrast makes moments stand out for the audience.','对比让某个时刻在观众眼里更突出。']]},
+tech:{name:'🎯 手法→效果 Technique → Effect',qs:[
+ ['Text: "The fog crept through the silent streets." Which sentence EXPLAINS the effect best?','文本：「雾悄悄爬过寂静的街道。」哪句最好地「解释效果」？',[['The writer uses personification.','作者用了拟人。'],['The fog is in the street.','雾在街上。'],['Personifying the fog as "crept" makes it seem alive and sneaky, building suspense so the reader expects danger.','把雾拟人化为 crept（悄悄爬），让它像活的、鬼祟的，制造悬念，让读者预感危险。'],['There is fog and it is quiet.','有雾而且很安静。']],2,'Name the technique + quote + HOW it makes the reader think or feel + WHY that matters.','手法名 + 引文 + 怎样影响读者的想法或感受 + 为什么重要。'],
+ ['Film: a low-angle shot of the villain. Best explanation?','电影：反派的仰拍镜头。最好的解释？',[['There is a low-angle shot.','有一个仰拍镜头。'],['The low-angle shot makes the villain look powerful and threatening, positioning the audience to feel small and afraid.','仰拍让反派显得强大、有威胁，让观众感到渺小和害怕。'],['The villain is tall.','反派很高。'],['The camera is on the floor.','摄像机在地上。']],1,'"Positioning the audience" is a strong phrase for explaining film choices.','positioning the audience（引导观众）是解释电影手法的好短语。'],
+ ['Text: "He stopped. Listened. Nothing." Best explanation?','文本：「他停下。听着。什么都没有。」最好的解释？',[['These are short sentences.','这些是短句。'],['He stops walking.','他停下了脚步。'],['The short, broken sentences slow the pace and mirror his held breath, so tension rises for the reader.','短而断开的句子放慢节奏，像他屏住呼吸，让读者的紧张感上升。'],['The sentences are wrong grammar.','这些句子语法不对。']],2,'Explain how the structure itself creates meaning.','解释句子结构本身怎样制造意义。'],
+ ['Detective story: a suspicious butler turns out to be innocent (a red herring). Best explanation?','侦探故事：可疑的管家最后是无辜的（红鲱鱼）。最好的解释？',[['There is a red herring.','有一个红鲱鱼。'],['The red herring misleads the reader, so when the real culprit is revealed the twist feels more surprising and satisfying.','红鲱鱼误导读者，所以真凶揭晓时反转更惊喜、更满足。'],['The butler is nice.','管家人很好。'],['Butlers are in old stories.','老故事里有管家。']],1,'Link the convention to the reader\'s expectations.','把类型惯例和读者的预期联系起来。'],
+ ['Film: the colour palette changes from grey to warm gold at the end. Best explanation?','电影：结尾色调从灰色变成温暖的金色。最好的解释？',[['The colours change.','颜色变了。'],['Gold is a nice colour.','金色很好看。'],['The shift from cold grey to warm gold symbolises the character\'s journey from loneliness to hope, so the audience shares that relief.','从冷灰到暖金的变化象征角色从孤独走向希望，让观众一起感到释然。'],['The film ends.','电影结束了。']],2,'Technique → symbol → character journey → audience feeling.','手法 → 象征 → 角色旅程 → 观众感受。'],
+ ['Text: "Her smile was a lighthouse in the storm." Best explanation?','文本：「她的微笑是暴风雨中的灯塔。」最好的解释？',[['This is a metaphor.','这是隐喻。'],['The metaphor compares her smile to a lighthouse, showing she gives safety and direction in a hard time, so the reader sees her as a source of hope.','隐喻把她的微笑比作灯塔，说明她在困难时带来安全和方向，让读者把她看作希望。'],['She is smiling.','她在笑。'],['There is a storm.','有暴风雨。']],1,'Don\'t stop at "This is a metaphor." Always add "showing… so the reader…".','不要停在「这是隐喻」。一定要加上 showing… so the reader…。'],
+ ['Film: a close-up of a shaking hand holding a key. Best explanation?','电影：一只发抖的手握着钥匙的特写。最好的解释？',[['It is a close-up.','这是特写。'],['The close-up forces the audience to notice the shaking hand, revealing the character\'s fear and hinting that the key is important.','特写迫使观众注意发抖的手，揭示角色的恐惧，并暗示钥匙很重要。'],['The hand has a key.','手里有钥匙。'],['Keys open doors.','钥匙能开门。']],1,'Close-up → what we notice → what it reveals → what it suggests.','特写 → 我们注意到什么 → 揭示什么 → 暗示什么。'],
+ ['Speech: "Do we really want a future without forests?" Best explanation?','演讲：「我们真的想要一个没有森林的未来吗？」最好的解释？',[['It is a question.','这是一个问题。'],['The rhetorical question makes the audience imagine a frightening future, persuading them to agree that forests must be protected.','反问让听众想象可怕的未来，从而说服他们同意要保护森林。'],['Forests are good.','森林很好。'],['The speaker is asking for an answer.','演讲者在等回答。']],1,'Persuasive technique → what the audience imagines → how it persuades.','说服手法 → 听众想到什么 → 怎样说服。']]}};
+
+// ================= order games =================
+const ORDERS={
+ sci:{title:'🧪 长答题排序 Extended response order',q:['Explain why burning wood is a chemical change.','解释为什么烧木头是化学变化。'],
+  steps:[['Answer first: Burning wood is a chemical change because new substances are formed.','先给答案：烧木头是化学变化，因为生成了新物质。'],
+   ['Science words: During combustion, wood reacts with oxygen to form carbon dioxide, water vapour and ash.','科学术语：燃烧时木头和氧气反应，生成二氧化碳、水蒸气和灰。'],
+   ['Evidence: We can observe heat and light being released, smoke, and a colour change to black ash.','证据：能观察到放出热和光、冒烟、颜色变成黑灰。'],
+   ['Explain: These signs show the atoms have been rearranged into new substances, and the change cannot easily be reversed.','解释：这些迹象说明原子重新组合成了新物质，而且很难逆转。'],
+   ['Link: Therefore, burning wood is a chemical change, not a physical change.','回扣：所以烧木头是化学变化，不是物理变化。']]},
+ petal:{title:'🧱 PETAL 排序 PETAL order',q:['Fable: The Tortoise and the Hare (retold). How does the writer teach the moral?','寓言《龟兔赛跑》（改写版）：作者怎样传达寓意？'],
+  steps:[['P · Point: The fable shows that steady effort matters more than natural talent.','P 观点：这个寓言说明坚持努力比天生的本领更重要。'],
+   ['E · Evidence: The hare "lay down for a nap" because he was sure of winning, while the tortoise "kept going".','E 证据：兔子确信自己会赢就「躺下睡觉」，而乌龟「一直往前走」。'],
+   ['T · Technique: The writer uses contrast between the two characters.','T 手法：作者用了两个角色之间的对比。'],
+   ['A · Analysis: Placing the fast but lazy hare beside the slow but determined tortoise makes the reader admire persistence and see overconfidence as a weakness.','A 分析：把快却懒的兔子和慢却坚定的乌龟放在一起，让读者佩服坚持、把骄傲看成弱点。'],
+   ['L · Link: Therefore, the contrast helps the writer teach that "slow and steady wins the race".','L 回扣：所以对比帮助作者传达「慢而稳者胜」。']]}};
+
+// ================= question splitter =================
+// cat: V verb 动词, T topic 话题, C condition 要求/限制
+const SPLITS=[
+ [['Explain','V'],['how the writer creates suspense','T'],['in the opening scene,','C'],['using two techniques.','C']],
+ [['Describe','V'],['two','C'],['structural adaptations','T'],['of a desert plant.','C']],
+ [['Compare','V'],['how two films use colour','T'],['to show a character\'s feelings.','C']],
+ [['Discuss','V'],['whether phones should be banned at school.','T'],['Use examples from everyday life.','C']],
+ [['Evaluate','V'],['the importance of knights','T'],['in medieval society,','C'],['referring to at least one source.','C']],
+ [['Analyse','V'],['how a detective story keeps the reader guessing,','T'],['with reference to clues and red herrings.','C']],
+ [['Outline','V'],['the signs of a chemical change','T'],['you could observe in the kitchen.','C']],
+ [['Account for','V'],['why people migrate','T'],['in the 19th century.','C']]];
+const SPLIT_ZH=['解释作者怎样在开场制造悬念，用两种手法。','描述沙漠植物的两种结构适应。','比较两部电影怎样用颜色表现角色的感受。','讨论学校是否应该禁止手机。用日常生活中的例子。','评价骑士在中世纪社会中的重要性，至少引用一份资料。','分析侦探故事怎样让读者一直猜，结合线索和红鲱鱼。','概述你在厨房里能观察到的化学变化迹象。','说明 19 世纪人们迁移的原因。'];
+const CAT={V:['动词 Verb','做什么'],T:['话题 Topic','关于什么'],C:['要求 Condition','范围、数量、证据要求']};
+
+// ================= speak & drama data =================
+const TOPICS=[
+ ['Should students have homework in Year 9?','九年级应该有作业吗？'],
+ ['Is it better to learn from mistakes or from success?','从错误中学习更好，还是从成功中学习更好？'],
+ ['Should school start later in the morning?','学校应该晚一点上课吗？'],
+ ['What makes a good leader?','什么样的人是好领导？'],
+ ['Is flying a plane harder than driving a car? Why?','开飞机比开车更难吗？为什么？'],
+ ['Should video games count as a sport?','电子游戏应该算体育运动吗？'],
+ ['What is the most useful invention in history?','历史上最有用的发明是什么？'],
+ ['Why do we still read old stories like Sherlock Holmes?','为什么我们还在读福尔摩斯这样的老故事？'],
+ ['Is chess a good way to train your brain?','下国际象棋能训练大脑吗？'],
+ ['Should every student learn to cook?','每个学生都应该学做饭吗？']];
+const STARTERS=[
+ ['💡 说观点 Share an idea',[['I think … because …','我认为……因为……'],['In my opinion, the main reason is …','我觉得主要原因是……'],['One example from everyday life is …','生活中的一个例子是……']]],
+ ['🤝 接别人的话 Build on others',[['Building on what … said, …','接着……说的，……'],['I agree with … , and I would add that …','我同意……，我还想补充……'],['That reminds me of …','这让我想到……']]],
+ ['🙋 提问求助 Ask & seek support',[['Could you explain what you mean by …?','你能解释一下……是什么意思吗？'],['Can I check that I understand the question?','我能确认一下我理解的题目对不对吗？'],['What is my next step to reach an A?','我要拿 A 下一步该做什么？']]],
+ ['🙅 礼貌地不同意 Disagree politely',[['I see your point, but …','我明白你的意思，但是……'],['I\'m not sure I agree, because …','我不太确定同意，因为……'],['Another way to look at it is …','换个角度看……']]]];
+const LINES=[['I didn\'t take it.','不是我拿的。'],['Where have you been?','你去哪儿了？'],['Open the door.','把门打开。'],['We have to leave now.','我们现在必须走。'],['I know what you did.','我知道你做了什么。'],['Is anyone there?','有人在吗？']];
+const WAYS=[['angry · loud · fast','生气 · 大声 · 快'],['scared · whisper · long pauses','害怕 · 小声 · 长停顿'],['excited · high pitch · quick gestures','兴奋 · 高音 · 快手势'],['sad · slow · looking down','伤心 · 慢 · 低头'],['suspicious · slow · step closer','怀疑 · 慢 · 走近一步'],['proud · chin up · stand tall (high level)','骄傲 · 抬头 · 站高（高位）'],['tired · low level · heavy steps','疲惫 · 低位 · 沉重的脚步'],['bossy · loud · point at someone','专横 · 大声 · 指着人']];
+const ROLES=[['a nervous detective at a crime scene','犯罪现场一个紧张的侦探'],['an old fisherman telling a story','讲故事的老渔夫'],['a pilot calming passengers in a storm','暴风雨中安抚乘客的飞行员'],['a medieval blacksmith selling a sword','卖剑的中世纪铁匠'],['a news reporter at a big event','大事件现场的记者'],['a robot learning to feel emotions','学习感受情绪的机器人']];
+const VOICE=[['Projection','音量投射：让最后一排听清'],['Pace','语速：快慢变化'],['Pitch','音高：高低变化'],['Pause','停顿：制造紧张'],['Tone','语气：表达情绪'],['Articulation','吐字：说清楚每个音']];
+const MOVE=[['Gesture','手势'],['Posture','姿态'],['Facial expression','面部表情'],['Levels','高中低位置'],['Use of space','空间使用'],['Stillness','静止定格']];
+const LIFE=[
+ ['Chemical change','化学变化','Toast burning: colour change + smell = new substance.','烤焦面包：变色 + 气味 = 新物质。'],
+ ['Exothermic reaction','放热反应','A campfire or a hand warmer gets hot.','篝火或暖宝宝发热。'],
+ ['Plant adaptation','植物适应','The succulents in our garden survive long dry spells.','家里花园的多肉能熬过干旱。'],
+ ['Probability','概率','The chance of rain on the weather app.','天气 App 上的降雨概率。'],
+ ['Support networks (PDHPE)','支持网络（体育健康）','Talking to family or a coach after a bad day.','心情不好时找家人或教练聊。'],
+ ['Dietary guidelines (PDHPE)','膳食指南（体育健康）','Choosing what goes in my school lunch box.','决定午餐盒里放什么。'],
+ ['Suspense (English)','悬念（英语）','A YouTube video that says "wait for the end…".','视频说「看到最后……」。'],
+ ['Feudal system (History)','封建制度（历史）','A company: boss → managers → workers, each owing duties.','公司里：老板 → 经理 → 员工，各有义务。'],
+ ['Energy transfer (Science)','能量转移（科学）','Hitting a drum: movement energy → sound energy.','打鼓：动能 → 声能。'],
+ ['Aerodynamics / forces','空气动力 / 力','How a plane wing creates lift at the flying camp.','飞行营里机翼怎样产生升力。']];
+
+// ================= badges =================
+const totalSpeak=()=>Object.values(S.speak).reduce((a,b)=>a+b,0);
+const totalRev=()=>Object.values(S.revMin).reduce((a,b)=>a+b,0);
+const qbest=k=>(S.quiz[k]||{}).best||0;
+const qright=k=>(S.quiz[k]||{}).right||0;
+const BADGES=[
+ ['first','🌱','第一个任务 First quest',()=>Object.keys(S.days).some(dayDone)],
+ ['s3','🔥','连续 3 天 3-day streak',()=>streak()>=3],
+ ['s7','⭐','连续 7 天 7-day streak',()=>streak()>=7],
+ ['s21','🏅','21 天习惯 21-day habit',()=>streak()>=21],
+ ['hand10','🙋','发言 10 次 Spoke up ×10',()=>totalSpeak()>=10],
+ ['hand50','📣','发言 50 次 Spoke up ×50',()=>totalSpeak()>=50],
+ ['rec5','🎙️','录音 5 次 5 recordings',()=>S.recs>=5],
+ ['rev300','⏱️','复习 5 小时 5 hrs revision',()=>totalRev()>=300],
+ ['notes10','📝','手写笔记 10 页 10 note pages',()=>S.notes>=10],
+ ['chem','🧪','化学满分 Chemistry 5/5',()=>qbest('chem')>=5],
+ ['plant','🌿','植物满分 Plants 5/5',()=>qbest('plant')>=5],
+ ['split','✂️','拆题 5 次 Split ×5',()=>S.split>=5],
+ ['tech','🎯','效果解说员 Effect explainer',()=>qright('tech')>=10],
+ ['life','🌏','生活连接 5 个 5 real-life links',()=>S.examples.length>=5],
+ ['drama7','🎭','排练 7 次 Rehearsed ×7',()=>S.rehearse.length>=7],
+ ['role','🧍','保持角色 5 次 In role ×5',()=>S.roles>=5],
+ ['maths','🔢','互斥满分 ME 5/5',()=>qbest('maths')>=5],
+ ['lv5','🚀','等级 5 Level 5',()=>level()>=5]];
+function checkBadges(){BADGES.forEach(([id,ic,n,f])=>{if(!S.badges[id]&&f()){S.badges[id]=today();save();setTimeout(()=>toast('🎉 新徽章 New badge: '+ic+' '+n),1100)}})}
+
+// ================= revision timer =================
+const RT={on:false,end:0,min:20,iv:null};
+function startRev(m){RT.min=m;RT.end=Date.now()+m*60000;RT.on=true;clearInterval(RT.iv);RT.iv=setInterval(tickRev,1000);tickRev();render()}
+function stopRev(){if(!RT.on)return;const left=Math.max(0,RT.end-Date.now());const done=Math.round((RT.min*60000-left)/60000);RT.on=false;clearInterval(RT.iv);if(done>=1)logRev(done);else toast('还不到 1 分钟 Less than 1 min');render()}
+function tickRev(){const el=document.getElementById('revclock');const left=Math.max(0,RT.end-Date.now());if(el){const s=Math.ceil(left/1000);el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+ if(RT.on&&left<=0){RT.on=false;clearInterval(RT.iv);logRev(RT.min);try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}render()}}
+function logRev(m){const d=today();S.revMin[d]=(S.revMin[d]||0)+m;save();addXP(Math.min(m,30)>=10?5:2,'复习 '+m+' 分钟 Revised');if(S.revMin[d]>=20)markDone('rev',10)}
+function noteDone(){S.notes++;save();addXP(8,'手写笔记 Handwritten notes 📝');render()}
+
+// ================= recorder =================
+const REC={mr:null,chunks:[],t0:0,iv:null,id:null,stream:null};const CLIPS={};
+function recBox(id,title){const on=REC.mr&&REC.id===id;const clips=CLIPS[id]||[];
+ return `<div class="card rec"><h2>🎙️ ${title}</h2>
+ <div class="row" style="flex-wrap:wrap">${on?`<button class="btn red" style="flex:1" onclick="stopRec()">⏹ 停止 Stop</button>`:`<button class="btn" style="flex:1" onclick="startRec('${id}')">🎙️ 开始录音 Record</button>`}
+ <div class="big" style="width:110px">${on?'<span class="recdot"></span>':''}<span id="rectime">${on?Math.floor((Date.now()-REC.t0)/1000):0}</span>s</div></div>
+ <p class="sub">目标 Goal：30–60 秒，录完回听一遍 · Play it back once. 录音只在本页面，刷新就清空 · Clips stay on this page only.</p>
+ ${clips.map((c,i)=>`<div class="sub">#${i+1} · ${c.sec}s</div><audio controls src="${c.url}"></audio>`).join('')}</div>`}
+async function startRec(id){if(REC.mr){toast('正在录音 Already recording');return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast('这个浏览器不支持录音，可用手机自带录音 App · Use the Voice Memos app');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});REC.stream=st;REC.chunks=[];REC.id=id;
+  const mr=new MediaRecorder(st);REC.mr=mr;mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};
+  mr.onstop=()=>{const sec=Math.round((Date.now()-REC.t0)/1000);const blob=new Blob(REC.chunks,{type:mr.mimeType||'audio/mp4'});(CLIPS[REC.id]=CLIPS[REC.id]||[]).push({url:URL.createObjectURL(blob),sec});
+   st.getTracks().forEach(t=>t.stop());const rid=REC.id;REC.mr=null;REC.id=null;clearInterval(REC.iv);recDone(rid,sec)};
+  REC.t0=Date.now();mr.start();REC.iv=setInterval(()=>{const e=document.getElementById('rectime');if(e)e.textContent=Math.floor((Date.now()-REC.t0)/1000)},500);render()}
+ catch(e){toast('没有麦克风权限：设置 → Safari → 麦克风 · Allow microphone in Settings');REC.mr=null}}
+function stopRec(){if(REC.mr&&REC.mr.state!=='inactive')REC.mr.stop()}
+function recDone(id,sec){if(sec<10){toast('太短啦，至少 10 秒 · At least 10 s');render();return}
+ S.recs++;const d=today();S.recDay[d]=(S.recDay[d]||0)+1;save();
+ if(S.recDay[d]<=6)addXP(5,'录音 Recording 🎙️');if(id==='speak')markDone('speak',10);render()}
+
+// ================= quiz engine =================
+let QZ=null;
+function startQuiz(k,n){const b=QB[k];QZ={k,list:shuffle(b.qs).slice(0,Math.min(n||5,b.qs.length)),i:0,right:0,ans:null,order:null};prepQ();render()}
+function prepQ(){const q=QZ.list[QZ.i];QZ.order=shuffle(q[2].map((_,i)=>i));QZ.ans=null}
+function answer(j){if(QZ.ans!==null)return;QZ.ans=j;const q=QZ.list[QZ.i];const ok=QZ.order[j]===q[3];if(ok){QZ.right++;addXP(2,'✓')}const st=S.quiz[QZ.k]=S.quiz[QZ.k]||{right:0,total:0,best:0,plays:0};st.total++;if(ok)st.right++;save();render()}
+function nextQ(){QZ.i++;if(QZ.i>=QZ.list.length){finishQuiz();return}prepQ();render()}
+function finishQuiz(){const st=S.quiz[QZ.k];st.plays++;st.best=Math.max(st.best||0,QZ.right);save();const n=QZ.list.length;if(QZ.right===n)addXP(5,'满分 Perfect! 🌟');
+ const k=QZ.k;if(k==='chem'||k==='plant')markDone('sci',10);if(k==='tech')markDone('tech',10);if(k==='maths')markDone('maths',10);QZ.done=true;checkBadges();render()}
+function vQuiz(){const b=QB[QZ.k];if(QZ.done){const n=QZ.list.length;return `<div class="card hero"><h2>${b.name}</h2><div class="big">${QZ.right} / ${n}</div><div class="sub" style="text-align:center">${QZ.right===n?'满分！Perfect!':QZ.right>=n-1?'差一点满分 So close!':'再来一轮会更好 One more round!'}</div></div>
+ <button class="btn" onclick="startQuiz('${QZ.k}')">🔁 再来一轮 Play again</button><button class="btn sec" onclick="QZ=null;render()">← 返回 Back</button>`}
+ const q=QZ.list[QZ.i];const ok=QZ.ans!==null&&QZ.order[QZ.ans]===q[3];
+ return `<div class="card"><div class="row"><b>${b.name}</b><span class="sub" style="margin-left:auto">${QZ.i+1} / ${QZ.list.length}</span></div><div class="bar"><i style="width:${QZ.i/QZ.list.length*100}%"></i></div>
+ <div class="q">${Z(esc(q[0]),esc(q[1]))}</div>
+ ${QZ.order.map((oi,j)=>{let c='';if(QZ.ans!==null){if(oi===q[3])c='ok';else if(j===QZ.ans)c='bad'}return `<button class="opt ${c}" onclick="answer(${j})">${esc(q[2][oi][0])}<span class="zh">${esc(q[2][oi][1])}</span></button>`}).join('')}
+ ${QZ.ans!==null?`<p><b>${ok?'✅ 对了 Correct!':'❌ 再想想 Not quite.'}</b></p><p>${Z(esc(q[4]),esc(q[5]))}</p><button class="btn" onclick="nextQ()">下一题 Next →</button>`:''}
+ <button class="btn sec" onclick="QZ=null;render()">退出 Quit</button></div>`}
+
+// ================= order engine =================
+let OG=null;
+function startOrder(k){OG={k,pool:shuffle(ORDERS[k].steps.map((_,i)=>i)),got:[],miss:0};render()}
+function tapOrder(i){const need=OG.got.length;if(i===need){OG.got.push(i);if(OG.got.length===ORDERS[OG.k].steps.length){const xp=OG.miss<=1?15:10;S.order[OG.k]=(S.order[OG.k]||0)+1;save();addXP(xp,'排对了 Ordered! 🧱');if(OG.k==='petal')markDone('tech',10)}}else{OG.miss++;toast('不是这一句，想想先写什么 · Not this one yet')}render()}
+function vOrder(){const o=ORDERS[OG.k];const done=OG.got.length===o.steps.length;
+ return `<div class="card"><h2>${o.title}</h2><p class="q">${Z(esc(o.q[0]),esc(o.q[1]))}</p><p class="sub">按正确顺序点句子 · Tap the sentences in order.</p>
+ <h3>已排好 Built (${OG.got.length}/${o.steps.length})</h3>${OG.got.map(i=>`<div class="map"><span class="ic">✅</span><div>${Z(esc(o.steps[i][0]),esc(o.steps[i][1]))}</div></div>`).join('')}
+ ${done?`<p><b>🎉 完成！Done!</b> 错 Misses：${OG.miss}</p><p class="sub">${Z('Notice the pattern: answer → key words → evidence → explain (because / so) → link back to the question.','注意规律：答案 → 关键词 → 证据 → 解释（because / so）→ 回扣题目。')}</p><button class="btn" onclick="startOrder('${OG.k}')">🔁 再来 Again</button>`:`<div class="stepbox">${OG.pool.map(i=>OG.got.includes(i)?'':`<button onclick="tapOrder(${i})">${esc(o.steps[i][0])}</button>`).join('')}</div>`}
+ <button class="btn sec" onclick="OG=null;render()">← 返回 Back</button></div>`}
+
+// ================= splitter =================
+let SP=null;
+function startSplit(){SP={i:Math.floor(Math.random()*SPLITS.length),marks:{},checked:false};render()}
+function cycleChunk(j){if(SP.checked)return;const o=['','V','T','C'];SP.marks[j]=o[(o.indexOf(SP.marks[j]||'')+1)%4];render()}
+function checkSplit(){SP.checked=true;const q=SPLITS[SP.i];const r=q.every((c,j)=>SP.marks[j]===c[1]);if(r){S.split++;save();addXP(10,'拆题成功 Split! ✂️');markDone('split',10)}else toast('有几块不对，看红框 · Check the red ones');render()}
+function vSplit(){const q=SPLITS[SP.i];
+ return `<div class="card"><h2>✂️ 拆题 Question Splitter</h2>
+ <p class="sub">${Z('Tap each chunk to label it: Verb (what to do) → Topic (what about) → Condition (limits, how many, what evidence).','点每一块来标：动词（做什么）→ 话题（关于什么）→ 要求（范围、数量、证据）。')}</p>
+ <div class="row" style="flex-wrap:wrap"><span class="tag" style="background:#4a3d0a">🟨 动词 Verb</span><span class="tag" style="background:#0d3a52">🟦 话题 Topic</span><span class="tag" style="background:#4d1a3a">🟪 要求 Condition</span></div>
+ <details><summary>题目中文 Question in Chinese</summary>${esc(SPLIT_ZH[SP.i])}</details>
+ <div class="chunks">${q.map((c,j)=>`<button class="${SP.marks[j]||''} ${SP.checked?(SP.marks[j]===c[1]?'right':'wrong'):''}" onclick="cycleChunk(${j})">${esc(c[0])}</button>`).join('')}</div>
+ ${SP.checked?`<table>${q.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${CAT[c[1]][0]}<div class="sub">${CAT[c[1]][1]}</div></td></tr>`).join('')}</table>
+ <p class="sub">${Z('Now plan: one line for EACH part. Before you finish, tick every part off.','现在列提纲：每个部分写一行。写完前逐个打勾。')}</p>
+ <button class="btn" onclick="startSplit()">下一题 Next question →</button>`:`<button class="btn" onclick="checkSplit()">检查 Check ✓</button>`}
+ <p class="sub">想复习动词意思？Need the verb meanings? <a href="../year9/">九年级闯关 · 动词侦探 Verb Detective →</a></p>
+ <button class="btn sec" onclick="SP=null;render()">← 返回 Back</button></div>`}
+
+// ================= views =================
+let tab='home',sub=null;
+const TABS=[['home','🏠','今天','Today'],['speak','🎤','开口','Speak'],['sci','🧪','科学','Science'],['drills','✍️','练习','Drills'],['drama','🎭','戏剧','Drama'],['rewards','🎁','奖励','Rewards']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(([k,ic,n,en])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><b>${ic}</b>${n}<br>${en}</button>`).join('')}
+function go(t,s){tab=t;sub=s||null;QZ=null;OG=null;SP=null;if(t==='drills'&&sub&&sub!=='life'){const d=sub;sub=null;drill(d);window.scrollTo(0,0);return}render();window.scrollTo(0,0)}
+function goArr(a){if(a)go(a[0],a[1])}
+function topbar(){return `<div class="top"><span class="pill">🔥 ${streak()} 天 days</span><span class="pill">⭐ Lv${level()} · ${S.xp} XP</span><button class="pill ${S.showZh?'on':''}" onclick="S.showZh=!S.showZh;save();render()">中 ${S.showZh?'中文全开 All Chinese':'点句看中文 Tap for Chinese'}</button></div>`}
+function render(){nav();const a=document.getElementById('app');let h=topbar();
+ if(QZ)h+=vQuiz();else if(OG)h+=vOrder();else if(SP)h+=vSplit();
+ else h+=({home:vHome,speak:vSpeak,sci:vSci,drills:vDrills,drama:vDrama,rewards:vRewards}[tab])();
+ a.innerHTML=h}
+
+function vHome(){const L=missions(),r=S.days[today()]||{};const rm=S.revMin[today()]||0;
+ let h=`<div class="card hero"><h1>🚀 报告升级闯关</h1><div class="sub">Report Level-Up · 八年级第二学期报告（2026 年 12 月 8 日）→ 九年级六科 A · Year 8 Semester 2 report → Year 9 six A's</div>
+ <div class="row" style="margin-top:8px"><b>Lv${level()} ${lvName()}</b><span style="margin-left:auto">${S.xp%100}/100 XP</span></div><div class="bar"><i style="width:${S.xp%100}%"></i></div></div>
+ <div class="card"><h2>⏱️ 复习计时 Revision timer</h2>
+ <div class="big" id="revclock">${RT.on?'--:--':String(RT.min).padStart(2,'0')+':00'}</div>
+ ${RT.on?`<button class="btn red" onclick="stopRev()">⏹ 提前结束（记录已学时间）Stop & save</button>`:`<div class="row"><button class="btn" style="flex:2" onclick="startRev(20)">▶ 20 分钟 min</button><button class="btn sec" style="flex:1" onclick="startRev(10)">10</button><button class="btn sec" style="flex:1" onclick="startRev(30)">30</button></div>`}
+ <div class="sub">今天 Today：${rm} / 20 分钟 min · 近 7 天 Last 7 days：${sumLast7(S.revMin)} 分钟 min</div>
+ <details><summary>📝 怎么复习最有效？ How to revise (Blurting)</summary>
+ <p>${Z('1. Read one page of class notes for 5 minutes.','1. 看一页课堂笔记 5 分钟。')}<br>${Z('2. Close the book. Write everything you remember BY HAND.','2. 合上书，凭记忆「手写」你记得的一切。')}<br>${Z('3. Open the book. Fix gaps in a different colour.','3. 打开书，用另一种颜色补上漏掉的。')}<br>${Z('4. Do 3 practice questions on that page.','4. 做 3 道这一页的练习题。')}</p>
+ <p class="sub">科学老师建议手写总结笔记 · Your Science teacher asked for handwritten summary notes.</p></details>
+ <button class="btn sec" onclick="noteDone()">📝 我手写了一页总结 I hand-wrote 1 page of notes（+8）</button></div>
+ <div class="card"><div class="sub">今日任务 TODAY'S QUESTS · ${today()}</div>`;
+ L.forEach(m=>{const d=!!r[m.k];h+=`<div class="mission ${d?'done':''}" onclick='questTap(${JSON.stringify(m.k)},${JSON.stringify(m.go)})'><span class="chk">${d?'✓':''}</span><span class="ic">${m.ic}</span><div><div class="tt">${m.t}</div><div class="sub">${m.d}</div></div><span class="xp">+${m.xp}</span></div>`});
+ h+=`<div class="days">${last7().map(x=>`<span class="${x.d?'d':''} ${x.t?'t':''}">${x.n}</span>`).join('')}</div>
+ <p class="sub">星期五休息不断连胜 · Fridays are rest days and won't break your streak.</p></div>
+ <div class="card"><h2>🗺️ 报告地图 Report Map</h2><p class="sub">老师原话（点英文看中文）→ 对应的练习 · Teacher's words (tap for Chinese) → the matching practice</p>
+ ${MAP.map((m,i)=>`<div class="map"><span class="ic">${m.ic}</span><div style="flex:1"><b>${m.t}</b><div class="sub">${m.who}</div><div>${Z(m.en,m.zh)}</div><button class="btn small" onclick="goArr(MAP[${i}].go)">${m.gl} →</button></div></div>`).join('')}</div>
+ <div class="card"><h2>📊 成绩 Grades: S1 → S2</h2><table><tr><th>科目 Subject</th><th>S1</th><th>S2</th><th>九年级 Year 9</th></tr>
+ ${GRADES.map(g=>{const c=g[1]!=='—'&&g[2]<g[1]?'up':g[1]!=='—'&&g[2]>g[1]?'down':'';return `<tr><td>${g[0]}</td><td>${g[1]}</td><td class="${c}">${g[2]}${c==='up'?' ↑':c==='down'?' ↓':''}</td><td class="sub">${g[3]}</td></tr>`}).join('')}</table>
+ <p class="sub">出勤 Attendance 99.11%（迟到 3 天 late 3 days）· 鼓：技术 Drums technique EXC · 中文九年级没选，所以这里不练中文 · Chinese isn't a Year 9 subject, so it is not in these quests.</p>
+ <p><b>🏆 九年级六科 A 目标 Year 9 goal：</b>${Z('Six core subjects: English, Maths, Science, History, Geography, PDHPE. Right now Maths is already A. The other five need the habits on this page.','六门核心课：英语、数学、科学、历史、地理、体育健康。现在数学已经是 A，其他五门靠这一页的习惯来提升。')}</p>
+ <div class="row" style="flex-wrap:wrap"><a class="btn small sec" href="../year9/">🏆 九年级闯关 Year 9 Quest</a><a class="btn small sec" href="../reading/">📚 阅读闯关 Reading Quest</a><a class="btn small sec" href="../">🎯 主页 Home</a></div></div>`;
+ return h}
+function questTap(k,g){if(k==='rest'){toast('好好休息 Enjoy your rest 🎮');return}if(k==='week'){go('rewards','week');return}goArr(g)}
+
+function vSpeak(){const d=today();const n=S.speak[d]||0;const tp=TOPICS[(S._tp||0)%TOPICS.length];
+ return recBox('speak','开口练习 Speak-up practice')+`
+ <div class="card"><h2>🗣️ 今天的题 Today's prompt</h2><p class="q">${Z(esc(tp[0]),esc(tp[1]))}</p>
+ <p class="sub">用 PREL 说 3–4 句 · Say 3–4 sentences with PREL:</p>
+ <table><tr><td><b>P</b> Point</td><td>${Z('I think …','我认为……')}</td></tr><tr><td><b>R</b> Reason</td><td>${Z('because …','因为……')}</td></tr><tr><td><b>E</b> Example</td><td>${Z('For example, in everyday life …','比如在日常生活中……')}</td></tr><tr><td><b>L</b> Link</td><td>${Z('So that is why …','所以这就是为什么……')}</td></tr></table>
+ <button class="btn sec" onclick="S._tp=(S._tp||0)+1;save();render()">🔀 换一题 New prompt</button></div>
+ <div class="card"><h2>🙋 举手计数 Hand-up counter</h2><p class="sub">课上发言或家里饭桌讨论都算 · Speaking in class or at the dinner table both count. 目标 Goal：每天 2 次 2 a day.</p>
+ <div class="counter"><button class="minus" onclick="speakAdj(-1)">−</button><div class="big">${n}</div><button class="plus" onclick="speakAdj(1)">+</button></div>
+ <div class="bar"><i style="width:${Math.min(100,n/2*100)}%"></i></div><div class="sub">近 7 天 Last 7 days：${sumLast7(S.speak)} 次 · 总共 Total：${totalSpeak()}</div></div>
+ <div class="card"><h2>💬 开口句型 Sentence starters</h2><p class="sub">点英文看中文 · Tap the English for Chinese</p>
+ ${STARTERS.map(g=>`<h3>${g[0]}</h3>${g[1].map(s=>`<div style="margin:6px 0">• ${Z(esc(s[0]),esc(s[1]))}</div>`).join('')}`).join('')}
+ <p class="sub">${Z('Your Patron said: "He is encouraged to seek support when needed." Asking a question IS speaking up.','年级主任说：「鼓励他需要时主动寻求帮助。」提问本身就是开口。')}</p></div>`}
+function speakAdj(k){const d=today();const n=Math.max(0,(S.speak[d]||0)+k);S.speak[d]=n;save();if(k>0){if(n<=5)addXP(3,'开口 Spoke up 🙋');markDone('speak',10)}render()}
+
+function vSci(){return `<div class="card"><h2>🧪 科学闯关 Science quests</h2>
+ <button class="btn" onclick="startQuiz('chem')">⚗️ 化学变化 Chemical Change（5 题）</button>
+ <button class="btn" onclick="startQuiz('plant')">🌿 植物与适应 Plants & Adaptations（5 题）</button>
+ <p class="sub">最好 Best：化学 Chem ${qbest('chem')}/5 · 植物 Plants ${qbest('plant')}/5</p></div>
+ <div class="card"><h2>📋 报告说 Report says</h2>
+ <p>${Z('Chemical Change Topic Test 65% · Yearly Examination 70%.','化学变化单元测验 65% · 年终考试 70%。')}</p>
+ <p>${Z('Strengths: atomic structure, chemical change, data, graphing, extrapolating from trendlines.','强项：原子结构、化学变化、数据分析、画图、根据趋势线外推。')}</p>
+ <p>${Z('To improve: revise plant systems and the types of adaptations; organise extended responses with more detail.','要提升：复习植物系统和适应类型；长答题更有条理、更多细节。')}</p></div>
+ <div class="card"><h2>🧱 长答题 5 步 Extended response in 5 steps</h2>
+ <table><tr><td>1</td><td>${Z('Answer the question first.','先回答问题。')}</td></tr><tr><td>2</td><td>${Z('Use science words (reactants, products, xylem…).','用科学术语（反应物、生成物、木质部……）。')}</td></tr><tr><td>3</td><td>${Z('Give evidence or an example.','给证据或例子。')}</td></tr><tr><td>4</td><td>${Z('Explain with "because" and "so".','用 because 和 so 解释。')}</td></tr><tr><td>5</td><td>${Z('Link back to the question.','回扣题目。')}</td></tr></table>
+ <button class="btn" onclick="startOrder('sci')">🧩 排序游戏 Order game（+10–15）</button>
+ <details><summary>✏️ 自己练 Your turn（练习题，不是作业 practice only）</summary>
+ <p>${Z('Explain why rusting is a chemical change.','解释为什么生锈是化学变化。')}</p><p>${Z('Explain how a cactus is adapted to the desert.','解释仙人掌怎样适应沙漠。')}</p><p>${Z('Describe the roles of xylem and phloem.','描述木质部和韧皮部的作用。')}</p><p>${Z('Explain the difference between exothermic and endothermic reactions, with one example of each.','解释放热和吸热反应的区别，各举一个例子。')}</p>
+ <p class="sub">在本子上手写，用 5 步打勾自查 · Hand-write in your book and tick the 5 steps.</p></details></div>`}
+
+function vDrills(){if(sub==='life')return vLife();
+ const tiles=[
+  ['split','✂️','拆题 Question Splitter','英语：找出题目的每个部分 · English: every part of the question'],
+  ['tech','🎯','手法→效果 Technique → Effect','英语：讲清作者选择怎样构建意义 · English: explain, don\'t just identify'],
+  ['petal','🧱','PETAL 排序 PETAL order','英语段落结构 · English paragraph structure'],
+  ['life','🌏','生活例子 Real-life Link','年级主任 + 体育健康：用生活例子 · Patron + PDHPE'],
+  ['hist','🏛️','历史词汇 History Words','历史：积累历史词汇 · History vocabulary'],
+  ['art','🎨','艺术术语 Art Words','视觉艺术（九年级选修）· Visual Arts, Y9 elective'],
+  ['maths','🔢','互斥事件 Mutually Exclusive','数学：老师点名的弱点 · Maths'],
+  ['verb','🕵️','动词侦探 Verb Detective','在九年级闯关里 · in Year 9 Quest']];
+ return `<div class="card"><h2>✍️ 练习 Drills</h2><p class="sub">每个 3–5 分钟 · 3–5 minutes each. 都是练习题，不是作业 · Practice only, never homework answers.</p>
+ ${tiles.map(t=>`<div class="mission" onclick="drill('${t[0]}')"><span class="ic">${t[1]}</span><div><div class="tt">${t[2]}</div><div class="sub">${t[3]}</div></div><span class="xp">${t[0]==='verb'?'↗':'+XP'}</span></div>`).join('')}</div>
+ <div class="card"><h2>🧩 PETAL 是什么 What is PETAL?</h2><table>
+ <tr><td><b>P</b></td><td>Point 观点</td><td>${Z('Answer the question in one sentence.','用一句话回答题目。')}</td></tr>
+ <tr><td><b>E</b></td><td>Evidence 证据</td><td>${Z('A short quote or a specific moment / shot.','一句短引文，或一个具体情节 / 镜头。')}</td></tr>
+ <tr><td><b>T</b></td><td>Technique 手法</td><td>${Z('Name the technique (metaphor, low-angle shot…).','说出手法名称（隐喻、仰拍……）。')}</td></tr>
+ <tr><td><b>A</b></td><td>Analysis 分析</td><td>${Z('HOW the choice creates meaning and makes the audience think or feel.','这个选择怎样构建意义、让读者怎么想或怎么感受。')}</td></tr>
+ <tr><td><b>L</b></td><td>Link 回扣</td><td>${Z('Link back to EVERY part of the question.','回扣题目的每个部分。')}</td></tr></table>
+ <p class="sub">以老师课上的 PETAL 版本为准 · Follow your teacher's version if it is slightly different.</p></div>`}
+function drill(k){tab='drills';if(k==='verb'){location.href='../year9/';return}if(k==='life'){go('drills','life');return}if(k==='split'){startSplit();return}if(k==='petal'){startOrder('petal');return}startQuiz(k)}
+
+function vLife(){const c=LIFE[(S._lf||0)%LIFE.length];
+ return `<div class="card"><h2>🌏 生活例子 Real-life Link</h2>
+ <p class="sub">${Z('Your report says: use examples from everyday life and explain how they connect to what you learnt in class.','报告说：用日常生活的例子，并解释它和课堂所学的联系。')}</p>
+ <h3>${esc(c[0])} · ${esc(c[1])}</h3>
+ <p class="sub">提示 Hint：${Z(esc(c[2]),esc(c[3]))}</p>
+ <p>${Z('In everyday life, …','在日常生活中，……')}</p><textarea id="lifeEx" placeholder="写你自己的例子 Your own example（不要抄提示 not the hint）"></textarea>
+ <p>${Z('This connects to what we learnt because …','这和我们学的有关，因为……')}</p><textarea id="lifeWhy" placeholder="because … so …"></textarea>
+ <button class="btn" onclick="saveLife()">💾 保存 Save（+5）</button><button class="btn sec" onclick="S._lf=(S._lf||0)+1;save();render()">🔀 换一个概念 Another concept</button></div>
+ <div class="card"><h2>📚 我的例子库 My examples (${S.examples.length})</h2>${S.examples.slice(0,30).map(x=>`<div class="map"><span class="ic">🌏</span><div><b>${esc(x.c)}</b><div>${esc(x.e)}</div><div class="sub">${esc(x.w)} · ${esc(x.d)}</div></div></div>`).join('')||'<p class="sub">还没有 None yet</p>'}
+ <p class="sub">考前翻这里，写作时直接用自己的例子 · Reuse your own examples in tests.</p>
+ <button class="btn sec" onclick="go('drills')">← 返回 Back</button></div>`}
+function saveLife(){const e=document.getElementById('lifeEx').value.trim(),w=document.getElementById('lifeWhy').value.trim();if(e.length<8||w.length<8){toast('两格都写一句完整的话 · Write a full sentence in both');return}
+ const c=LIFE[(S._lf||0)%LIFE.length];S.examples.unshift({c:c[0]+' '+c[1],e,w,d:today()});save();addXP(5,'生活例子 Real-life link 🌏');markDone('life',10);S._lf=(S._lf||0)+1;save();render()}
+
+const DR={line:0,ways:[0,1,2],role:0,t:null,end:0};
+function shuffleDrama(){DR.line=Math.floor(Math.random()*LINES.length);DR.ways=shuffle(WAYS.map((_,i)=>i)).slice(0,3);render()}
+function startRole(){DR.role=Math.floor(Math.random()*ROLES.length);DR.end=Date.now()+60000;clearInterval(DR.t);DR.t=setInterval(()=>{const e=document.getElementById('roleclock');const s=Math.max(0,Math.ceil((DR.end-Date.now())/1000));if(e)e.textContent=s+'s';if(s<=0){clearInterval(DR.t);DR.t=null;render()}},250);render()}
+function roleDone(){S.roles++;save();addXP(5,'保持角色 Stayed in role 🧍');DR.end=0;render()}
+function vDrama(){const ln=LINES[DR.line];const roleOn=DR.t!==null;const roleEnd=DR.end&&!roleOn&&Date.now()>=DR.end;const rl=ROLES[DR.role];
+ const r7=last7().filter(x=>S.rehearse.some(r=>r.d===x.k)).length;
+ return recBox('drama','排练录音 Rehearsal recording')+`
+ <div class="card"><h2>🎭 同一句，3 种说法 Same line, 3 ways</h2><p class="q">"${Z(esc(ln[0]),esc(ln[1]))}"</p>
+ ${DR.ways.map((w,i)=>`<div class="map"><span class="ic">${i+1}</span><div>${Z(esc(WAYS[w][0]),esc(WAYS[w][1]))}</div></div>`).join('')}
+ <p class="sub">${Z('Record all 3, play back, then ask: which one would the audience believe most? Why?','3 种都录下来回听，再问：观众最相信哪一种？为什么？')}</p>
+ <button class="btn sec" onclick="shuffleDrama()">🔀 换一组 Shuffle</button></div>
+ <div class="card"><h2>🧍 保持角色 60 秒 Stay in role for 60 s</h2>
+ ${roleOn||roleEnd?`<p class="q">${Z('You are '+esc(rl[0])+'.','你是'+esc(rl[1])+'。')}</p>`:''}
+ ${roleOn?`<div class="big" id="roleclock">60s</div><p class="sub">${Z('Keep talking or moving as the character. No giggling, no breaking character!','以角色身份一直说或动。不笑场，不出戏！')}</p>`:roleEnd?`<button class="btn" onclick="roleDone()">✅ 我一直在角色里 I stayed in role（+5）</button>`:`<button class="btn" onclick="startRole()">▶ 抽角色开始 Get a role & start</button>`}
+ <p class="sub">老师点名：role sustainment（保持角色）· Your teacher asked for this.</p></div>
+ <div class="card"><h2>📒 排练记录 Rehearsal log</h2><p class="sub">近 7 天排练 Rehearsed in last 7 days：${r7} 天 days · 总共 Total：${S.rehearse.length}</p>
+ <select id="rmin"><option value="5">5 分钟 min</option><option value="10">10 分钟 min</option><option value="15">15 分钟 min</option></select>
+ <p class="sub">今天练了什么？What did you work on?</p>
+ ${VOICE.map((v,i)=>`<label class="ck"><input type="checkbox" class="rck" value="${esc(v[0])}"> 🗣️ ${esc(v[0])} · ${esc(v[1])}</label>`).join('')}
+ ${MOVE.map((v,i)=>`<label class="ck"><input type="checkbox" class="rck" value="${esc(v[0])}"> 🕺 ${esc(v[0])} · ${esc(v[1])}</label>`).join('')}
+ <p>${Z('One choice I made, and its effect on the audience:','我做的一个选择，以及它对观众的效果：')}</p>
+ <textarea id="rnote" placeholder="I used a long pause before … so the audience …"></textarea>
+ <button class="btn" onclick="saveRehearse()">💾 保存排练 Save rehearsal（+10）</button></div>
+ <div class="card"><h2>🎓 戏剧元素 Elements of drama</h2><button class="btn" onclick="startQuiz('drama')">🎯 小测 Quiz（5 题）</button>
+ <p class="sub">${Z('Report: focus on expressive skills, role sustainment and how dramatic choices impact audience engagement.','报告：重点练表现技巧、保持角色，以及戏剧选择怎样影响观众投入。')}</p></div>`}
+function saveRehearse(){const m=+document.getElementById('rmin').value;const f=[...document.querySelectorAll('.rck:checked')].map(x=>x.value);const note=document.getElementById('rnote').value.trim();
+ if(!f.length){toast('至少勾一项 Tick at least one');return}S.rehearse.unshift({d:today(),m,f,note});save();addXP(note.length>10?10:6,'排练 Rehearsal 🎭');markDone('drama',10);render()}
+
+function vRewards(){const wk=last7();const speak7=sumLast7(S.speak),rev7=sumLast7(S.revMin),reh7=wk.filter(x=>S.rehearse.some(r=>r.d===x.k)).length,days7=wk.filter(x=>x.d).length;
+ return `<div class="card hero"><h2>🎁 奖励 Rewards</h2><div class="big">⭐ ${S.xp} XP</div><div class="sub" style="text-align:center">Lv${level()} ${lvName()} · 🔥 ${streak()} 天 days</div></div>
+ <div class="card"><h2>🎯 实物奖励 Real rewards</h2><p class="sub">XP 到了就能兑换（妈妈可以改名字和分数）· Redeem when you reach the XP (Mum can edit).</p>
+ ${S.rewards.map((r,i)=>`<div style="margin:10px 0"><div class="row"><input value="${esc(r.n)}" onchange="S.rewards[${i}].n=this.value;save()" style="flex:1"><input type="number" value="${r.c}" onchange="S.rewards[${i}].c=Math.max(10,+this.value||10);save();render()" style="width:84px"></div>
+ <div class="bar"><i style="width:${Math.min(100,S.xp/r.c*100)}%"></i></div>
+ ${r.got?`<span class="tag g">✅ 已兑换 Redeemed ${esc(r.got)}</span>`:`<button class="btn small" ${S.xp>=r.c?'':'disabled'} onclick="S.rewards[${i}].got=today();save();toast('🎉 找妈妈兑换！Show Mum!');render()">🎁 兑换 Redeem</button>`}</div>`).join('')}
+ <button class="btn small sec" onclick="S.rewards.push({n:'新奖励 New reward',c:S.xp+200});save();render()">➕ 加一个 Add</button>
+ <p class="sub">🏆 大奖 Grand prize：九年级六科 A → 苹果设备（在 <a href="../year9/">九年级闯关 Year 9 Quest</a> 里记录）· Six A's in Year 9 → an Apple device.</p></div>
+ <div class="card"><h2>📈 这 7 天 This week</h2><table>
+ <tr><td>📅 打卡天数 Days active</td><td><b>${days7}</b> / 7</td></tr>
+ <tr><td>🙋 开口次数 Spoke up</td><td><b>${speak7}</b>（目标 goal 10）</td></tr>
+ <tr><td>⏱️ 复习分钟 Revision min</td><td><b>${rev7}</b>（目标 goal 100）</td></tr>
+ <tr><td>🎭 排练天数 Rehearsal days</td><td><b>${reh7}</b>（目标 goal 3）</td></tr>
+ <tr><td>📝 手写笔记 Note pages</td><td><b>${S.notes}</b> 总 total</td></tr>
+ <tr><td>🧪 科学正确率 Science accuracy</td><td><b>${pct('chem','plant')}</b></td></tr></table></div>
+ <div class="card"><h2>🏆 周总结 Weekly review</h2>
+ <p>${Z('1. What went well this week?','1. 这周哪里做得好？')}</p><input id="wv1">
+ <p>${Z('2. ONE thing to improve next week:','2. 下周只改进一件事：')}</p><input id="wv2">
+ <p>${Z('3. A question to ask a teacher (seek support):','3. 想问老师的一个问题（主动求助）：')}</p><input id="wv3">
+ <button class="btn" onclick="saveReview()">💾 完成周总结 Save review（+10）</button>
+ ${S.reviews.slice(0,4).map(v=>`<div class="sub">📅 ${esc(v.d)}：${esc(v.a)} → ${esc(v.b)}</div>`).join('')}</div>
+ <div class="card"><h2>🎖️ 徽章 Badges</h2><div class="grid">${BADGES.map(([id,ic,n])=>`<div class="badge ${S.badges[id]?'on':''}"><b>${ic}</b>${n}</div>`).join('')}</div></div>
+ <div class="card"><h2>⚙️ 设置 Settings</h2><p class="sub">进度只存在这台手机的浏览器里 · Progress is saved on this phone only. 其它页面（阅读闯关、九年级闯关、主页）的进度不受影响 · Other pages keep their own progress.</p>
+ <button class="btn sec" onclick="backup()">📋 复制备份码 Copy backup code</button><button class="btn sec" onclick="restore()">📥 用备份码恢复 Restore</button></div>
+ <div class="card"><h2>👩 给妈妈 For Mum</h2><p class="sub">每周日一起看「这 7 天」表格 5 分钟：多夸努力和方法（例如「你这周开口 10 次」）。辅导只讲方法、出练习题；要交的作业必须 Jesse 自己写。</p></div>`}
+function pct(...ks){let r=0,t=0;ks.forEach(k=>{const s=S.quiz[k];if(s){r+=s.right;t+=s.total}});return t?Math.round(r/t*100)+'%':'—'}
+function saveReview(){const a=document.getElementById('wv1').value.trim(),b=document.getElementById('wv2').value.trim(),c=document.getElementById('wv3').value.trim();if(!a||!b){toast('前两题要写 · Fill in 1 and 2');return}
+ S.reviews.unshift({d:today(),a,b,c});save();addXP(10,'周总结 Weekly review 🏆');markDone('week',10);render()}
+function backup(){const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const fb=()=>prompt('复制这段 Copy:',c);navigator.clipboard?navigator.clipboard.writeText(c).then(()=>toast('已复制 Copied ✓'),fb):fb()}
+function restore(){const c=prompt('粘贴备份码 Paste backup code');if(!c)return;try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));S=Object.assign({},def,o);if(!Array.isArray(S.rewards))S.rewards=DEF_REWARDS.map(r=>Object.assign({},r));save();toast('已恢复 Restored ✓');render()}catch(e){toast('备份码不对 Invalid code')}}
+
+// deep link: s2/#speak, #sci, #drama, #drills, #rewards
+(function(){const h=(location.hash||'').slice(1);if(TABS.some(t=>t[0]===h))tab=h})();
+render();checkBadges();
+</script>
+</body>
+</html>
