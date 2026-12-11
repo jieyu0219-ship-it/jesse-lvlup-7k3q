@@ -82,6 +82,7 @@ a{color:var(--b)}
 </style>
 </head>
 <body>
+<a href="../s2/" style="display:block;text-align:center;background:linear-gradient(135deg,#ffcc33,#ff9d3d);color:#1b1b1b;font-weight:800;padding:10px 12px calc(10px + env(safe-area-inset-top));text-decoration:none;font-size:15px">🚀 新：报告升级闯关 New: Report Level-Up（按 12/8 学期报告练 · based on the 8 Dec report）→</a>
 <div class="toast" id="toast"></div>
 <div id="app"></div>
 <nav id="nav"></nav>
@@ -691,7 +692,7 @@ function vHome(){const L=todayMissions(),r=S.days[today()]||{};const nA=countA()
  L.forEach(m=>{const d=!!r[m.k];h+=`<div class="mission ${d?'done':''}" onclick="tapMission('${m.k}',${m.xp},'${m.go||''}')"><span class="chk">${d?'✓':''}</span><span class="ic">${m.ic}</span><div><div class="tt">${m.t}</div><div class="sub">${m.d}</div></div><span class="xp">+${m.xp}</span></div>`});
  h+=`<div class="days">${last7().map(x=>`<span class="${x.d?'d':''} ${x.t?'t':''}">${x.n}</span>`).join('')}</div></div>
  <div class="card"><h2>🎖️ 徽章 Badges</h2><div class="grid">${BADGES.map(([id,ic,n])=>`<div class="badge ${S.badges[id]?'on':''}"><b>${ic}</b>${n}</div>`).join('')}</div></div>
- <div class="card"><h2>💬 老师说 Teacher says</h2><p class="en">"Jesse's teachers see great potential in him."</p><p class="zh">老师们觉得 Jesse 很有潜力。</p><p>差的不是聪明，是<b>慢一点、想清楚再写</b>。<span class="en">Slow down. Plan. Go deeper.</span></p><button class="btn sec" onclick="go('plan','teacher')">看老师的全部反馈 →</button></div>`;
+ <div class="card"><h2>💬 学期报告说 Semester 2 report says（2026/12/8）</h2><p class="en">"increasing his verbal participation in class, maintaining a consistent revision programme at home, and practising writing responses regularly"</p><p class="zh">年级主任 Ms Kirkpatrick：① 课上多开口 ② 在家坚持复习 ③ 经常练写作，用日常生活的例子并联系课堂所学。</p><p>九年级六科 A，就从这三件事开始。<span class="en">Speak up. Revise often. Use real-life examples.</span></p><a class="btn" style="text-align:center;text-decoration:none" href="../s2/">🚀 去报告升级闯关 Report Level-Up →</a><button class="btn sec" onclick="go('plan','teacher')">看老师的全部反馈 Teacher feedback →</button></div>`;
  return h}
 function last7(){const o=[],d=new Date();d.setDate(d.getDate()-6);for(let i=0;i<7;i++){o.push({n:'日一二三四五六'[d.getDay()],d:dayDone(fmt(d)),t:i===6});d.setDate(d.getDate()+1)}return o}
 function tapMission(k,xp,g){const r=dayRec(today());if(g&&!r[k]&&k!=='read'&&k!=='review'&&k!=='maths'&&k!=='radar'&&k!=='rest'){if(g==='words'&&k==='wordboss'){go('words','quiz');return}if(g==='words'){go('words');return}if(g==='write'){go('play','write');return}if(g==='verb'){go('play','verb');return}if(g==='books'){r[k]=true;save();addXP(xp);go('plan','books');return}}
@@ -829,6 +830,15 @@ const BOOKS=[['y8coraline','Coraline','Neil Gaiman','《鬼妈妈》 · 八年�
 function vPlan(){const open=k=>sub===k?'open':'';
  return `<div class="card"><h2>🗺️ 计划 The Plan</h2><p class="sub">点开每一块。PDF 打印版 <a href="Jesse_Year9_plan.pdf" target="_blank">Jesse_Year9_plan.pdf</a>（最后一页可贴墙）</p>
  <details ${open('teacher')}><summary>💬 老师说了什么 Teacher feedback</summary>
+ <h3>📄 第二学期报告 Semester 2 report · 2026 年 12 月 8 日</h3>
+ <p class="en">Increase verbal participation in class.</p><p class="zh">🙋 年级主任、英语、文化课、中文老师都提到：课上多开口。</p>
+ <p class="en">Maintain a consistent revision programme at home; write summary notes by hand.</p><p class="zh">📅 在家坚持复习，手写总结笔记（年级主任 + 科学）。</p>
+ <p class="en">Use examples from everyday life and explain how they connect to what he has learnt in class.</p><p class="zh">🌏 写作用生活例子，并讲清和课堂知识的联系（年级主任 + 体育健康）。</p>
+ <p class="en">Identify each component of the question; make PETAL paragraphs address all aspects; explain how authorial choices construct meaning.</p><p class="zh">🔍 英语：拆清题目每个部分，PETAL 段落全部回应；讲清作者选择怎样构建意义，不只是找例子。</p>
+ <p class="en">Science: revise plant systems and types of adaptations; organise extended responses with more detail.</p><p class="zh">🧪 科学：复习植物系统和适应类型；长答题更有条理、更多细节（化学变化测验 65%，年终考试 70%）。</p>
+ <p class="en">Drama: rehearse more consistently; voice, movement, role sustainment.</p><p class="zh">🎭 戏剧（A → B）：坚持排练，练声音、动作和保持角色。</p>
+ <p class="sub">所有对应练习都在 <a href="../s2/">报告升级闯关 Report Level-Up</a>。</p>
+ <h3>📧 11 月 25 日邮件 Email on 25 Nov</h3>
  <p class="sub">Ms Jessie Kirkpatrick（八年级年级主任 Year 8 Patron）· 2026 年 11 月 25 日</p>
  <p class="en">They have been very pleased with the positive energy he brings to class.</p><p class="zh">👍 老师们很喜欢他在课上的积极状态，他特别喜欢需要深入思考的任务。</p>
  <p class="en">Regular reading would help Jesse broaden his English vocabulary and strengthen his writing.</p><p class="zh">📖 经常读书能扩大词汇量、提高写作。</p>
@@ -846,17 +856,17 @@ function vPlan(){const open=k=>sub===k?'open':'';
  <details ${open('subjects')}><summary>🎯 各科重点 Subject focus</summary>${SUBJ_FOCUS.map(s=>`<h3>${s[0]}</h3><p class="sub">现在 Now：${s[1]}</p><p>${s[2]}</p>`).join('')}</details>
  <details ${open('parents')}><summary>👨‍👩‍👦 家长怎么跟进 For Mum & 展飞欧</summary><p>每月第一个周日 20 分钟：① 一起看 SEQTA 新成绩，让他自己讲哪里丢分 ② 看 Google Classroom 有没有未交 Missing ③ 看这个网站的 XP 和打卡 ④ 下个月只改进一件事。</p><p class="sub">多夸努力和方法（「你先列了提纲，所以写得更深」）。辅导可以讲思路、出练习题，但要交的作业一定是他自己写。</p></details></div>`}
 const SUBJ_FOCUS=[
- ['🔢 数学 Maths','一年都是 A；第四学期考试 95/100。弱点：互斥事件 mutually exclusive events。','暑假先补互斥事件（10 题，讲清「为什么不能同时发生」）；每周一道难题写出推理 working；问清九年级数学路径 Path。'],
- ['📘 英语 English','C → B → B；莎士比亚 80%，人类经验 Human Experiences 68.67%。','每天阅读是核心；分析段落用 TEEL：观点 + 引文 quote + 手法 technique + 效果 effect；作业发回问老师：What is my next step to reach an A?'],
- ['🏛️ 历史 History','阶段报告二 C → 年终考试 84%（史料 12/15、简答 18/20、论文 12/15）。','保持考前方法；史料题问 Who / When / Why / Reliable?；论文每段 PEEL + 一个具体史实。'],
- ['🔬 科学 Science','B / B / B；Rube Goldberg 100%，变化测验 Change Test 65.22%。','长答题用 KERV（关键术语 Key terms、例子 Example、回应材料 Refer、扣动词 Verb）；实验报告写假设 hypothesis、变量 variables、局限 limitations。'],
- ['🌏 地理 Geography','报告 A / B；评估 84.6%、74.5%、77.8%。','图表题先 describe 趋势再 explain 原因；实地考察 fieldwork 拍照 + 记数据；用 BTN 新闻找真实例子。'],
- ['💪 体育健康 PDHPE','B / B / B；网络安全 Cyber 86.8%，项目学习 PBL 82%。','书面题用官方术语 + 一个例子；实践课全力参与；健康话题用 PEEL，explain 写出「为什么」。'],
- ['🎨 选修 Visual Arts','八年级报告 B。','作品集 portfolio / 创作日志 process diary 按时记；作品说明写「我为什么这样做 why」。'],['🍳 选修 Food in Focus','八年级食品单元 Food for Life 90%。','实践课注意卫生安全 food safety；实验报告写清结果和原因。'],['💼 其他必修 Others','商业与创业 Commerce、国际研究 International Studies。','同样用「拆题 + PEEL」。展飞欧做会计，商业课的金融部分可以帮忙。']];
+ ['🔢 数学 Maths','第二学期报告 S2：A（老师评价 exceptional 出色）。弱点：互斥事件 mutually exclusive events。','暑假先补互斥事件（<a href="../s2/">报告升级闯关</a>里有 7 题小测）；每周一道难题写出推理 working；问清九年级数学路径 Path。'],
+ ['📘 英语 English','S1 B → S2 B；年终考试表现 sophisticated（成熟）。老师要求：拆清题目的每个部分，PETAL 段落回应所有方面；讲清手法怎样构建意义，不只是找例子；读更多类型的书。','每天阅读是核心；分析段落用 PETAL：观点 Point + 证据 Evidence + 手法 Technique + 分析 Analysis + 回扣 Link；先拆题（动词 / 话题 / 要求）再写；作业发回问老师：What is my next step to reach an A?'],
+ ['🏛️ 历史 History','阶段报告二 C → 第二学期 B；年终考试 84%，全班第 5。老师要求：多读、多看英文历史材料，积累历史词汇。','保持考前方法；史料题问 Who / When / Why / Reliable?；论文每段 PEEL + 一个具体史实；每周看一集英文历史节目，记 3 个历史词。'],
+ ['🔬 科学 Science','S1 B → S2 B；Rube Goldberg 项目 100%，化学变化测验 Chemical Change 65%，年终考试 70%。强项：原子结构、数据和画图。要补：植物系统、适应类型、长答题的条理和细节。','长答题 5 步：先答 → 术语 → 证据 → because / so 解释 → 回扣；每周手写 1 页总结笔记；做练习题并按反馈改。'],
+ ['🌏 地理 Geography','第一学期报告 B（第二学期上的是历史）；评估 84.6%、74.5%、77.8%。','图表题先 describe 趋势再 explain 原因；实地考察 fieldwork 拍照 + 记数据；用 BTN 新闻找真实例子。'],
+ ['💪 体育健康 PDHPE','S1 B → S2 B。老师要求：用真实的生活例子支持观点。','书面题用官方术语 + 一个真实例子（自己或身边的事）；实践课全力参与；健康话题用 PEEL，explain 写出「为什么」。'],
+ ['🎨 选修 Visual Arts','第二学期报告 B。老师要求：用更准确的艺术术语写艺术家和作品，多花时间准备书面评估。','作品集 portfolio / 创作日志 process diary 按时记；写作用术语：tone 明暗、composition 构图、focal point 视觉焦点、texture 质感；作品说明写「我为什么这样做 why」。'],['🍳 选修 Food in Focus','八年级科技 Technology：S1 B → S2 A（Tiny House 小房子）；食品单元 Food for Life 90%。','实践课注意卫生安全 food safety；实验报告写清结果和原因。'],['💼 其他必修 Others','商业与创业 Commerce、国际研究 International Studies。','同样用「拆题 + PEEL」。展飞欧做会计，商业课的金融部分可以帮忙。']];
 function setBook(id,st){const was=S.books[id];if(was===st){delete S.books[id];save();render();return}S.books[id]=st;save();if(st==='done'&&was!=='done')addXP(50,'读完一本书 📖');else addXP(st==='reading'?5:0,'');render()}
 
 // ---------- goal ----------
-const REPORTS=[['i1','阶段一 Interim 1'],['s1','学期一 Semester 1'],['i2','阶段二 Interim 2'],['ye','年终 Year-end']];
+const REPORTS=[['i1','阶段一 Interim 1'],['s1','学期一 Semester 1'],['i2','阶段二 Interim 2'],['ye','年终 Year-end（S2）']];
 function latestReport(){for(let i=REPORTS.length-1;i>=0;i--){const k=REPORTS[i][0];if(S.subjects.some(s=>(S.grades[s]||{})[k]))return k}return null}
 function countA(){const k=latestReport();if(!k)return 0;return S.subjects.filter(s=>(S.grades[s]||{})[k]==='A').length}
 const MILES=[['t1','第一学期 Term 1','习惯养成：阅读 ≥ 60 天、单词 ≥ 150 个、每份作业都用四步法、没有未交作业'],['t2','第二学期 Term 2','看阶段报告哪几科是 A；约家长会 parent-teacher interview 问「怎么到 A」'],['t3','第三学期 Term 3','弱的两科每周多写一段 PEEL；写作用上高级词'],['t4','第四学期 Term 4','考前三周开始复习；年终报告出成绩 🎉']];
